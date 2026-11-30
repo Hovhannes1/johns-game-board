@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SEQUENCE_ORDER, SUITS, rankOf, suitOf } from '@/games/bazar-blot/engine';
+import { SEQUENCE_ORDER, SUITS, rankOf, suitOf, teamOf } from '@/games/bazar-blot/engine';
 import type {
   ActionIntent,
   BidCall,
@@ -452,6 +452,7 @@ export function BazarBlotTable({
 
       <RoundSummaryDialog
         summary={showSummary ? latestSummary : null}
+        viewerSeat={view.viewerSeat}
         onClose={() => {
           if (latestSummary) setSeenRound(latestSummary.roundNo);
         }}
@@ -470,8 +471,12 @@ export function BazarBlotTable({
               : strings.matchEnd.targetReached}
           </p>
           <p className="tabular-nums">
-            {strings.table.teamLabel(0)}: <strong>{view.scores[0]}</strong> ·{' '}
-            {strings.table.teamLabel(1)}: <strong>{view.scores[1]}</strong>
+            {view.viewerSeat !== null ? strings.table.us : strings.table.teamLabel(0)}:{' '}
+            <strong>{view.scores[view.viewerSeat !== null ? teamOf(view.viewerSeat) : 0]}</strong> ·{' '}
+            {view.viewerSeat !== null ? strings.table.them : strings.table.teamLabel(1)}:{' '}
+            <strong>
+              {view.scores[view.viewerSeat !== null ? 1 - teamOf(view.viewerSeat) : 1]}
+            </strong>
           </p>
           {endNote && <p className="text-xs text-parchment/65">{endNote}</p>}
           <div className="mt-2 flex flex-wrap justify-end gap-2">

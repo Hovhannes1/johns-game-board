@@ -57,15 +57,15 @@ export function TrickArea({
     view.trick.plays.length === 0 && sweeping ? sweeping.trick.plays : view.trick.plays;
   const playBySeat = new Map(activePlays.map((p) => [p.seat, p.card]));
   const strain = view.contract?.strain;
-  const sweepClass =
-    view.trick.plays.length === 0 && sweeping?.phase === 'sweep'
-      ? winnerDirectionClass(sweeping.trick.winner, seatPositions)
-      : 'translate-x-0 translate-y-0 scale-100 opacity-100';
+  const isSweeping = view.trick.plays.length === 0 && sweeping?.phase === 'sweep';
+  const sweepClass = isSweeping
+    ? `transition-all duration-600 ease-in ${winnerDirectionClass(sweeping.trick.winner, seatPositions)}`
+    : 'translate-x-0 translate-y-0 scale-100 opacity-100';
 
   const renderSlot = (seat: number, rotateClass = '') => {
     const card = playBySeat.get(seat);
     return card ? (
-      <div className={`transition-all duration-600 ease-in ${sweepClass}`}>
+      <div key="card" className={sweepClass}>
         <div className={rotateClass}>
           <PlayingCard
             card={card}
@@ -75,7 +75,7 @@ export function TrickArea({
         </div>
       </div>
     ) : (
-      <div className={rotateClass}>
+      <div key="empty" className={rotateClass}>
         <div className="h-22 w-15 rounded-xl border border-dashed border-parchment/15 sm:h-28 sm:w-20" />
       </div>
     );
