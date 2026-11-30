@@ -60,6 +60,7 @@ export interface GameView {
   lastTrick: CompletedTrick | null;
   legalCards: CardId[];
   tricksWon: [number, number];
+  roundPoints: [number, number];
   combos: {
     canDeclareBonus: boolean;
     announced: AnnouncedComboSummary[];
@@ -142,6 +143,7 @@ export function getPublicView(state: GameState, viewerId: string | null): GameVi
         ? legalCards(state.hands[viewerSeat]!, state.trick.plays, state.contract.strain, viewerSeat)
         : [],
     tricksWon: [...state.captured.tricks] as [number, number],
+    roundPoints: [...state.captured.points] as [number, number],
     combos: {
       canDeclareBonus,
       announced,

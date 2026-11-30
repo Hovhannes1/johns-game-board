@@ -24,6 +24,11 @@ export function ScoreBoard({ view }: { view: GameView }) {
               /{view.targetScore}
             </span>
           </div>
+          {view.phase === 'playing' && (
+            <div className="text-[0.65rem] font-semibold text-gem-emerald/90 tabular-nums">
+              +{view.roundPoints[myTeam]}
+            </div>
+          )}
         </div>
         <div className="px-2.5 py-1 sm:px-3">
           <div className="text-[0.65rem] font-semibold tracking-wider text-[#f0a0a8] uppercase">
@@ -35,6 +40,11 @@ export function ScoreBoard({ view }: { view: GameView }) {
               /{view.targetScore}
             </span>
           </div>
+          {view.phase === 'playing' && (
+            <div className="text-[0.65rem] font-semibold text-[#f0a0a8]/90 tabular-nums">
+              +{view.roundPoints[oppTeam]}
+            </div>
+          )}
         </div>
       </div>
 

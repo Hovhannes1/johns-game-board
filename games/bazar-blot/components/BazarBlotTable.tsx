@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SEQUENCE_ORDER, SUITS, rankOf, suitOf } from '@/games/bazar-blot/engine';
 import type {
   ActionIntent,
@@ -145,6 +145,22 @@ export function BazarBlotTable({
   const [confirmExit, setConfirmExit] = useState(false);
   const [seenRound, setSeenRound] = useState(0);
   const [chatOpen, setChatOpen] = useState(false);
+  const [roundEndSweep, setRoundEndSweep] = useState(false);
+  const prevRoundsRef = useRef(view.rounds.length);
+
+  useEffect(() => {
+    const prev = prevRoundsRef.current;
+    prevRoundsRef.current = view.rounds.length;
+    const latest = view.rounds.at(-1);
+    if (view.rounds.length > prev && latest && !latest.redeal && view.lastTrick) {
+      const startId = setTimeout(() => setRoundEndSweep(true), 0);
+      const endId = setTimeout(() => setRoundEndSweep(false), 1550);
+      return () => {
+        clearTimeout(startId);
+        clearTimeout(endId);
+      };
+    }
+  }, [view.rounds, view.lastTrick]);
 
   const baseSeat = view.viewerSeat ?? 0;
   const seatPositions: [number, number, number, number] = [
@@ -172,7 +188,10 @@ export function BazarBlotTable({
 
   const latestSummary = view.rounds.at(-1) ?? null;
   const showSummary =
-    view.status === 'playing' && latestSummary !== null && latestSummary.roundNo > seenRound;
+    !roundEndSweep &&
+    view.status === 'playing' &&
+    latestSummary !== null &&
+    latestSummary.roundNo > seenRound;
 
   const winningNames =
     view.result !== null
@@ -275,7 +294,7 @@ export function BazarBlotTable({
 
           {/* Center Trick or Bidding */}
           <div className="z-10 flex w-full flex-col items-center justify-center gap-2">
-            {view.phase === 'playing' ? (
+            {view.phase === 'playing' || roundEndSweep ? (
               <TrickArea view={view} seatPositions={seatPositions} />
             ) : (
               <BiddingPanel view={view} onIntent={(i) => void sendIntent(i)} />
@@ -438,7 +457,11 @@ export function BazarBlotTable({
         }}
       />
 
-      <Dialog open={view.status === 'finished'} onClose={onExit} title={strings.matchEnd.title}>
+      <Dialog
+        open={view.status === 'finished' && !roundEndSweep}
+        onClose={onExit}
+        title={strings.matchEnd.title}
+      >
         <div className="flex flex-col gap-3 text-sm">
           <p className="font-display text-xl text-brass">{strings.matchEnd.winner(winningNames)}</p>
           <p className="text-parchment/80">

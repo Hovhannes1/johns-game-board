@@ -64,19 +64,19 @@ export function TrickArea({
 
   const renderSlot = (seat: number, rotateClass = '') => {
     const card = playBySeat.get(seat);
-    return (
+    return card ? (
+      <div className={`transition-all duration-600 ease-in ${sweepClass}`}>
+        <div className={rotateClass}>
+          <PlayingCard
+            card={card}
+            size="trick"
+            isTrump={strain !== undefined && strain !== 'BOY' && card.endsWith(strain)}
+          />
+        </div>
+      </div>
+    ) : (
       <div className={rotateClass}>
-        {card ? (
-          <div className={`transition-all duration-600 ease-in ${sweepClass}`}>
-            <PlayingCard
-              card={card}
-              size="trick"
-              isTrump={strain !== undefined && strain !== 'BOY' && card.endsWith(strain)}
-            />
-          </div>
-        ) : (
-          <div className="h-22 w-15 rounded-xl border border-dashed border-parchment/15 sm:h-28 sm:w-20" />
-        )}
+        <div className="h-22 w-15 rounded-xl border border-dashed border-parchment/15 sm:h-28 sm:w-20" />
       </div>
     );
   };
