@@ -127,6 +127,31 @@ describe('bazar-blot cards & play', () => {
 
     // Boy contract -> void in led suit allows any card
     expect(legalCards(hand, [{ seat: 0, card: 'AC' }], 'BOY', 1)).toEqual(hand);
+
+    // Trump is led -> must follow suit AND over-trump even if partner is winning
+    expect(
+      legalCards(
+        hand,
+        [
+          { seat: 0, card: 'KH' },
+          { seat: 1, card: '7H' },
+        ],
+        'H',
+        2,
+      ),
+    ).toEqual(['9H']);
+    expect(
+      playCardError(
+        hand,
+        [
+          { seat: 0, card: 'KH' },
+          { seat: 1, card: '7H' },
+        ],
+        'H',
+        2,
+        'KH',
+      ),
+    ).toBe('MUST_OVERTRUMP');
   });
 });
 
@@ -316,6 +341,44 @@ describe('bazar-blot combos & blot', () => {
     ];
     expect(detectBlot(hands, 'H')).toEqual({ seat: 0, team: 0, played: 0 });
     expect(detectBlot(hands, 'BOY')).toBeNull();
+  });
+
+  it('supports optional 4x7 redeal and 4x8 combo cancellation when lowFourRule is enabled', () => {
+    // 4x8 cancels all other combos when lowFourRule = true, but not when false
+    const eights = detectCombos(['8S', '8H', '8D', '8C', '7S', '9S', '10S', 'AS'], 0, 'H', true);
+    expect(eights.some((c) => c.kind === 'FOUR_EIGHTS')).toBe(true);
+    const terz = detectCombos(['7D', '8D', '9D', 'KH', 'QH', 'JH', '10C', 'AC'], 1, 'H', true);
+    expect(resolveCombos([eights, terz, [], []], 'H', 3, true).valid).toEqual(
+      eights.filter((c) => c.kind === 'FOUR_EIGHTS'),
+    );
+    expect(
+      detectCombos(['8S', '8H', '8D', '8C', '7S', '9S', '10S', 'AS'], 0, 'H', false).some(
+        (c) => c.kind === 'FOUR_EIGHTS',
+      ),
+    ).toBe(false);
+
+    // 4x7 redeal works only when lowFourRule = true and seat holds four 7s
+    const sOn = createGame(
+      { players: SEATS, startingPlayerIndex: 0, options: { lowFourRule: true } },
+      SEED,
+    );
+    sOn.hands[0] = ['7S', '7H', '7D', '7C', 'AS', '10S', 'KS', 'QS'];
+    const redealOk = applyAction(sOn, { type: 'REDEAL_SEVENS', playerId: 'p0' });
+    expect(redealOk.ok).toBe(true);
+    if (redealOk.ok) {
+      expect(redealOk.state.roundNo).toBe(2);
+      expect(redealOk.state.rounds[0]?.redeal).toBe(true);
+    }
+
+    const sOff = createGame(
+      { players: SEATS, startingPlayerIndex: 0, options: { lowFourRule: false } },
+      SEED,
+    );
+    sOff.hands[0] = ['7S', '7H', '7D', '7C', 'AS', '10S', 'KS', 'QS'];
+    expect(applyAction(sOff, { type: 'REDEAL_SEVENS', playerId: 'p0' })).toMatchObject({
+      ok: false,
+      error: { code: 'CANNOT_REDEAL_SEVENS' },
+    });
   });
 });
 

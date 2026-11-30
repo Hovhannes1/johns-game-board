@@ -36,8 +36,21 @@ const FOUR_VALUES_BOY: Record<Rank, number> = {
 const FOUR_ORDER_TRUMP: readonly Rank[] = ['Q', 'K', '10', 'A', '9', 'J'];
 const FOUR_ORDER_BOY: readonly Rank[] = ['J', 'Q', 'K', '10', 'A'];
 
+export function hasFourOfRank(hand: readonly CardId[], rank: Rank): boolean {
+  let count = 0;
+  for (const c of hand) {
+    if (rankOf(c) === rank) count += 1;
+  }
+  return count === 4;
+}
+
 /** Detects all sequences (Terz/50/100) and four-of-a-kinds in a single hand. */
-export function detectCombos(hand: readonly CardId[], seat: number, strain: Strain): Combo[] {
+export function detectCombos(
+  hand: readonly CardId[],
+  seat: number,
+  strain: Strain,
+  lowFourRule = false,
+): Combo[] {
   const team = teamOf(seat);
   const combos: Combo[] = [];
   let seqIdx = 0;
@@ -83,6 +96,19 @@ export function detectCombos(hand: readonly CardId[], seat: number, strain: Stra
   for (const rank of RANKS) {
     const ofRank = hand.filter((c) => rankOf(c) === rank);
     if (ofRank.length === 4) {
+      if (rank === '8' && lowFourRule) {
+        combos.push({
+          id: `s${seat}-c${seqIdx++}`,
+          seat,
+          team,
+          kind: 'FOUR_EIGHTS',
+          cards: SUITS.map((s) => makeCardId(rank, s)),
+          points: 0,
+          topRank: rank,
+          suit: null,
+        });
+        continue;
+      }
       const points = strain === 'BOY' ? FOUR_VALUES_BOY[rank] : FOUR_VALUES_TRUMP[rank];
       if (points > 0) {
         const cards = SUITS.map((s) => makeCardId(rank, s));
@@ -164,9 +190,18 @@ export function resolveCombos(
   bySeat: readonly (readonly Combo[])[],
   strain: Strain,
   dealer: number,
+  lowFourRule = false,
 ): { winningTeam: TeamIndex | null; valid: Combo[] } {
   const all = bySeat.flat();
   if (all.length === 0) return { winningTeam: null, valid: [] };
+
+  if (lowFourRule) {
+    const fourEights = all.filter((c) => c.kind === 'FOUR_EIGHTS');
+    if (fourEights.length > 0) {
+      // Four 8s cancel all other combinations (except Blot-Reblot, tracked separately).
+      return { winningTeam: null, valid: fourEights };
+    }
+  }
 
   const best0 = strongestForTeam(all, 0, strain, dealer);
   const best1 = strongestForTeam(all, 1, strain, dealer);

@@ -4,6 +4,17 @@ import type { RuleErrorCode } from './errors';
 import type { TrickPlay } from './types';
 import { teamOf } from './types';
 
+function highestTrumpPowerOnTable(trickPlays: readonly TrickPlay[], strain: Suit): number {
+  let highest = -1;
+  for (const p of trickPlays) {
+    if (suitOf(p.card) === strain) {
+      const power = trumpRankPower(rankOf(p.card));
+      if (power > highest) highest = power;
+    }
+  }
+  return highest;
+}
+
 export function trickWinner(plays: readonly TrickPlay[], strain: Strain): TrickPlay {
   const ledSuit: Suit = suitOf(plays[0]!.card);
   let best = plays[0]!;
@@ -28,7 +39,14 @@ export function legalCards(
   if (trickPlays.length === 0) return [...hand];
   const ledSuit = suitOf(trickPlays[0]!.card);
   const ofLed = hand.filter((c) => suitOf(c) === ledSuit);
-  if (ofLed.length > 0) return ofLed;
+  if (ofLed.length > 0) {
+    if (strain !== 'BOY' && ledSuit === strain) {
+      const highest = highestTrumpPowerOnTable(trickPlays, strain);
+      const higher = ofLed.filter((c) => trumpRankPower(rankOf(c)) > highest);
+      return higher.length > 0 ? higher : ofLed;
+    }
+    return ofLed;
+  }
   if (strain === 'BOY') return [...hand];
 
   const currentBest = trickWinner(trickPlays, strain);
@@ -39,15 +57,8 @@ export function legalCards(
   const trumps = hand.filter((c) => suitOf(c) === strain);
   if (trumps.length === 0) return [...hand];
 
-  let highestTrumpPower = -1;
-  for (const p of trickPlays) {
-    if (suitOf(p.card) === strain) {
-      const power = trumpRankPower(rankOf(p.card));
-      if (power > highestTrumpPower) highestTrumpPower = power;
-    }
-  }
-
-  const higherTrumps = trumps.filter((c) => trumpRankPower(rankOf(c)) > highestTrumpPower);
+  const highest = highestTrumpPowerOnTable(trickPlays, strain);
+  const higherTrumps = trumps.filter((c) => trumpRankPower(rankOf(c)) > highest);
   return higherTrumps.length > 0 ? higherTrumps : trumps;
 }
 
@@ -62,8 +73,17 @@ export function playCardError(
   if (trickPlays.length === 0) return null;
 
   const ledSuit = suitOf(trickPlays[0]!.card);
-  if (hand.some((c) => suitOf(c) === ledSuit)) {
-    return suitOf(card) === ledSuit ? null : 'MUST_FOLLOW_SUIT';
+  const ofLed = hand.filter((c) => suitOf(c) === ledSuit);
+  if (ofLed.length > 0) {
+    if (suitOf(card) !== ledSuit) return 'MUST_FOLLOW_SUIT';
+    if (strain !== 'BOY' && ledSuit === strain) {
+      const highest = highestTrumpPowerOnTable(trickPlays, strain);
+      const hasHigher = ofLed.some((c) => trumpRankPower(rankOf(c)) > highest);
+      if (hasHigher && trumpRankPower(rankOf(card)) <= highest) {
+        return 'MUST_OVERTRUMP';
+      }
+    }
+    return null;
   }
   if (strain === 'BOY') return null;
 
@@ -74,15 +94,9 @@ export function playCardError(
   if (trumps.length === 0) return null;
   if (suitOf(card) !== strain) return 'MUST_TRUMP';
 
-  let highestTrumpPower = -1;
-  for (const p of trickPlays) {
-    if (suitOf(p.card) === strain) {
-      const power = trumpRankPower(rankOf(p.card));
-      if (power > highestTrumpPower) highestTrumpPower = power;
-    }
-  }
-  const hasHigher = trumps.some((c) => trumpRankPower(rankOf(c)) > highestTrumpPower);
-  if (hasHigher && trumpRankPower(rankOf(card)) <= highestTrumpPower) {
+  const highest = highestTrumpPowerOnTable(trickPlays, strain);
+  const hasHigher = trumps.some((c) => trumpRankPower(rankOf(c)) > highest);
+  if (hasHigher && trumpRankPower(rankOf(card)) <= highest) {
     return 'MUST_OVERTRUMP';
   }
   return null;

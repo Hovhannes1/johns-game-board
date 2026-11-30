@@ -32,6 +32,7 @@ export const strings = {
     FIFTY: '50',
     HUNDRED: '100',
     FOUR: 'Four of a kind',
+    FOUR_EIGHTS: 'Four 8s (cancels combos)',
   } satisfies Record<ComboKind, string>,
   bidding: {
     title: 'Bazar',
@@ -39,6 +40,7 @@ export const strings = {
     pass: 'Pass',
     kontra: 'Kontra',
     rekontra: 'Rekontra',
+    redealSevens: 'Redeal (4×7)',
     kaput: 'Kaput',
     waitingFor: (name: string) => `Waiting for ${name} to bid…`,
     kontraPrompt: (name: string) => `${name} declared Kontra — Rekontra or Pass?`,

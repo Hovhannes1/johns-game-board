@@ -31,9 +31,10 @@ export default function BazarBlotRulesPage() {
           passes end the bidding (or trigger a redeal if no one bid).
         </p>
         <p>
-          <strong>Playing tricks:</strong> You must follow the led suit if able. When void, you must
-          play a trump (and over-trump if possible), unless your partner is already winning the
-          trick. In Boy contracts, follow suit or play any card.
+          <strong>Playing tricks:</strong> You must follow the led suit if able (and play a higher
+          trump if trump is led). When void, you must play a trump (and over-trump if possible),
+          unless your partner is already winning the trick. In Boy contracts, follow suit or play
+          any card.
         </p>
         <p>
           <strong>Card values:</strong> Trump: J (20), 9 (14), A (11), 10 (10), K (4), Q (3). Other
@@ -43,7 +44,9 @@ export default function BazarBlotRulesPage() {
         <p>
           <strong>Combinations:</strong> Terz (3 in a row, 20 pts), 50 (4 in a row, 50 pts), 100 (5+
           in a row, 100 pts), and Four of a kind (100–200 pts). Only the winning team&apos;s
-          combinations score after trick 1; Blot-Reblot (K + Q of trump, 20 pts) always counts.
+          combinations score after trick 1; Blot-Reblot (K + Q of trump, 20 pts) always counts. When
+          the optional 4×7 / 4×8 rule is enabled, holding four 7s allows calling a redeal during
+          bidding, and declaring four 8s cancels all other combinations (except Blot-Reblot).
         </p>
         <p>
           <strong>Reverse Kaput:</strong> If the bidding team wins 0 tricks, they lose the match

@@ -130,6 +130,11 @@ export function BiddingPanel({
                 {strings.bidding.kontra}
               </Button>
             )}
+            {view.bidding.canRedealSevens && (
+              <Button variant="ghost" onClick={() => onIntent({ type: 'REDEAL_SEVENS' })}>
+                {strings.bidding.redealSevens}
+              </Button>
+            )}
           </div>
         </div>
       )}

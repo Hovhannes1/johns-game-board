@@ -1,7 +1,7 @@
 import { cardPoints, makeCardId } from './cards';
 import type { Suit } from './cards';
 import { canKontra, canRekontra, isValidBid } from './bidding';
-import { detectBlot, detectCombos, resolveCombos } from './combos';
+import { detectBlot, detectCombos, hasFourOfRank, resolveCombos } from './combos';
 import type { RuleError } from './errors';
 import { ruleError } from './errors';
 import { playCardError, trickWinner } from './play';
@@ -58,7 +58,9 @@ function finalizeContract(state: GameState, kontra: 0 | 1 | 2): void {
   state.currentSeat = leader;
   state.trick = { leader, plays: [] };
   state.combos = {
-    bySeat: state.hands.map((hand, seat) => detectCombos(hand, seat, contract.strain)),
+    bySeat: state.hands.map((hand, seat) =>
+      detectCombos(hand, seat, contract.strain, state.options.lowFourRule),
+    ),
     declaredSeats: [false, false, false, false],
     resolved: null,
     blot: detectBlot(state.hands, contract.strain),
@@ -114,6 +116,24 @@ export function applyAction(state: GameState, action: GameAction): ApplyResult {
     }
     next.bidding.calls.push({ seat, type: 'REKONTRA' });
     finalizeContract(next, 2);
+    return { ok: true, state: next };
+  }
+
+  if (intent.type === 'REDEAL_SEVENS') {
+    if (
+      next.phase !== 'bidding' ||
+      !next.options.lowFourRule ||
+      !hasFourOfRank(next.hands[seat]!, '7')
+    ) {
+      return { ok: false, error: ruleError('CANNOT_REDEAL_SEVENS') };
+    }
+    next.rounds.push({
+      roundNo: next.roundNo,
+      dealer: next.dealer,
+      redeal: true,
+      totalsAfter: [...next.scores] as [number, number],
+    });
+    startNewRound(next, nextSeat(next.dealer));
     return { ok: true, state: next };
   }
 
@@ -217,7 +237,12 @@ export function applyAction(state: GameState, action: GameAction): ApplyResult {
       const declared = next.combos.bySeat.map((list, s) =>
         next.combos.declaredSeats[s] ? list : [],
       );
-      next.combos.resolved = resolveCombos(declared, next.contract.strain, next.dealer);
+      next.combos.resolved = resolveCombos(
+        declared,
+        next.contract.strain,
+        next.dealer,
+        next.options.lowFourRule,
+      );
     }
 
     if (!isLastTrick) {

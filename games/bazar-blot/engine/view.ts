@@ -1,5 +1,6 @@
 import type { CardId } from './cards';
 import { canKontra, canRekontra } from './bidding';
+import { hasFourOfRank } from './combos';
 import { legalCards } from './play';
 import type {
   Bid,
@@ -36,6 +37,7 @@ export interface GameView {
   version: number;
   status: 'playing' | 'finished';
   targetScore: TargetScore;
+  lowFourRule: boolean;
   roundNo: number;
   dealer: number;
   currentSeat: number;
@@ -48,6 +50,7 @@ export interface GameView {
     kontraBy: number | null;
     canKontra: boolean;
     canRekontra: boolean;
+    canRedealSevens: boolean;
   };
   contract: Contract | null;
   trick: {
@@ -109,6 +112,7 @@ export function getPublicView(state: GameState, viewerId: string | null): GameVi
     version: state.version,
     status: state.status,
     targetScore: state.options.targetScore,
+    lowFourRule: state.options.lowFourRule,
     roundNo: state.roundNo,
     dealer: state.dealer,
     currentSeat: state.currentSeat,
@@ -121,6 +125,11 @@ export function getPublicView(state: GameState, viewerId: string | null): GameVi
       kontraBy: state.bidding.kontraBy,
       canKontra: isViewerTurn && canKontra(state, viewerSeat),
       canRekontra: isViewerTurn && canRekontra(state, viewerSeat),
+      canRedealSevens:
+        isViewerTurn &&
+        state.phase === 'bidding' &&
+        state.options.lowFourRule &&
+        hasFourOfRank(state.hands[viewerSeat]!, '7'),
     },
     contract: state.contract ? { ...state.contract } : null,
     trick: {

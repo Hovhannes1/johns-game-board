@@ -37,7 +37,10 @@ export function createGame(config: GameConfig, seed: string): GameState {
   return {
     version: 0,
     status: 'playing',
-    options: { targetScore: resolveTargetScore(config.options?.targetScore) },
+    options: {
+      targetScore: resolveTargetScore(config.options?.targetScore),
+      lowFourRule: config.options?.lowFourRule !== false,
+    },
     seed,
     players: config.players.map((p) => ({ id: p.id, name: p.name })),
     roundNo,

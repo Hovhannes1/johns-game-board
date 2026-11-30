@@ -5,7 +5,8 @@ export type GameOptionValue = string | number | boolean;
 export interface GameOptionField {
   key: string;
   label: string;
-  choices: readonly { value: GameOptionValue; label: string }[];
+  type?: 'select' | 'boolean';
+  choices?: readonly { value: GameOptionValue; label: string }[];
 }
 
 export interface GameSeat {

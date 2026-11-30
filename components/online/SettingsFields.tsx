@@ -125,15 +125,29 @@ export function SettingsFields({
       </label>
       {mod?.options?.fields.map((field) => {
         const cur = value.gameOptions?.[field.key] ?? mod.options!.defaults[field.key]!;
+        if (field.type === 'boolean') {
+          return (
+            <label key={field.key} className="flex items-center gap-2 self-end pb-2 text-sm">
+              <input
+                type="checkbox"
+                checked={Boolean(cur)}
+                disabled={disabled}
+                onChange={(e) => setOption(field.key, e.target.checked)}
+              />
+              {field.label}
+            </label>
+          );
+        }
+        const choices = field.choices ?? [];
         return (
           <Select
             key={field.key}
             label={field.label}
             value={String(cur)}
             disabled={disabled}
-            options={field.choices.map((c) => ({ value: String(c.value), label: c.label }))}
+            options={choices.map((c) => ({ value: String(c.value), label: c.label }))}
             onChange={(raw) => {
-              const found = field.choices.find((c) => String(c.value) === raw);
+              const found = choices.find((c) => String(c.value) === raw);
               if (found) setOption(field.key, found.value);
             }}
           />

@@ -17,7 +17,7 @@ export interface PlayerSeat {
 export interface GameConfig {
   players: PlayerSeat[];
   startingPlayerIndex?: number;
-  options?: { targetScore?: TargetScore };
+  options?: { targetScore?: TargetScore; lowFourRule?: boolean };
 }
 
 export interface Bid {
@@ -39,7 +39,7 @@ export interface Contract {
   kontra: 0 | 1 | 2;
 }
 
-export type ComboKind = 'TERZ' | 'FIFTY' | 'HUNDRED' | 'FOUR';
+export type ComboKind = 'TERZ' | 'FIFTY' | 'HUNDRED' | 'FOUR' | 'FOUR_EIGHTS';
 
 export interface Combo {
   id: string;
@@ -92,6 +92,7 @@ export type ActionIntent =
   | { type: 'PASS' }
   | { type: 'KONTRA' }
   | { type: 'REKONTRA' }
+  | { type: 'REDEAL_SEVENS' }
   | { type: 'DECLARE_BONUS' }
   | { type: 'PLAY'; card: CardId };
 
@@ -112,7 +113,7 @@ export interface MatchResult {
 export interface GameState {
   version: number;
   status: 'playing' | 'finished';
-  options: { targetScore: TargetScore };
+  options: { targetScore: TargetScore; lowFourRule: boolean };
   seed: string;
   players: PlayerSeat[];
   roundNo: number;

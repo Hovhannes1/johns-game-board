@@ -21,6 +21,7 @@ import type { GameModule } from '@/platform/games/types';
 
 const optionsSchema = z.strictObject({
   targetScore: z.union([z.literal(101), z.literal(151), z.literal(201), z.literal(301)]),
+  lowFourRule: z.boolean(),
 });
 
 export const bazarBlotModule: GameModule<GameState, ActionIntent, GameAction, GameView> = {
@@ -32,25 +33,34 @@ export const bazarBlotModule: GameModule<GameState, ActionIntent, GameAction, Ga
   intentSchema,
   options: {
     schema: optionsSchema,
-    defaults: { targetScore: 151 },
+    defaults: { targetScore: 151, lowFourRule: true },
     fields: [
       {
         key: 'targetScore',
         label: 'Target score',
         choices: TARGET_SCORES.map((v) => ({ value: v, label: `${v} pts` })),
       },
+      {
+        key: 'lowFourRule',
+        label: '4×7 redeal & 4×8 cancel combos',
+        type: 'boolean',
+      },
     ],
   },
 
   create(config, seed) {
     const targetScore = config.options?.targetScore as TargetScore | undefined;
+    const lowFourRule = config.options?.lowFourRule as boolean | undefined;
     return createGame(
       {
         players: config.players,
         ...(config.startingPlayerIndex === undefined
           ? {}
           : { startingPlayerIndex: config.startingPlayerIndex }),
-        ...(targetScore === undefined ? {} : { options: { targetScore } }),
+        options: {
+          ...(targetScore === undefined ? {} : { targetScore }),
+          ...(lowFourRule === undefined ? {} : { lowFourRule }),
+        },
       },
       seed,
     );
@@ -63,13 +73,17 @@ export const bazarBlotModule: GameModule<GameState, ActionIntent, GameAction, Ga
 
   replay(record) {
     const targetScore = record.options?.targetScore as TargetScore | undefined;
+    const lowFourRule = record.options?.lowFourRule as boolean | undefined;
     return replayGame(
       {
         players: record.seats,
         ...(record.startingPlayerIndex === undefined
           ? {}
           : { startingPlayerIndex: record.startingPlayerIndex }),
-        ...(targetScore === undefined ? {} : { options: { targetScore } }),
+        options: {
+          ...(targetScore === undefined ? {} : { targetScore }),
+          ...(lowFourRule === undefined ? {} : { lowFourRule }),
+        },
       },
       record.seed,
       record.actions,
