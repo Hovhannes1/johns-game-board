@@ -5,6 +5,12 @@ export type TransportStatus =
 
 export type IcePathKind = 'direct' | 'relay' | 'unknown';
 
+export interface TransportDiagnostics {
+  peersSeen: number;
+  iceFailed: boolean;
+  relaysOpen?: number;
+}
+
 /**
  * Transport abstraction so game/room logic is independent of WebRTC,
  * BroadcastChannel, or in-memory test harnesses.
@@ -15,6 +21,8 @@ export interface Transport<Message = unknown> {
   onMessage(cb: (from: PeerId, data: Message) => void): () => void;
   onPeerJoin(cb: (peer: PeerId) => void): () => void;
   onPeerLeave(cb: (peer: PeerId) => void): () => void;
-  onStatus?(cb: (status: TransportStatus, path?: IcePathKind) => void): () => void;
+  onStatus?(
+    cb: (status: TransportStatus, path?: IcePathKind, diagnostics?: TransportDiagnostics) => void,
+  ): () => void;
   close(): Promise<void>;
 }

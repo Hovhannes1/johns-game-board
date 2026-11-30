@@ -426,4 +426,64 @@ describe('P2P HostRuntime + RoomClient', () => {
     await hostUi.client.close();
     await runtime.close();
   });
+
+  it('times out to failed-room when no peers respond, and failed-nat when a peer never welcomes', async () => {
+    const emptyHub = new MemoryHub<Envelope>();
+    let statusA: ClientStatus = 'searching';
+    const clientA = new RoomClient(
+      emptyHub.join('lone-client'),
+      { clientKey: 'lone-key-1234' },
+      { onStatus: (s) => (statusA = s) },
+      false,
+      { helloRetryMs: 15, handshakeTimeoutMs: 50 },
+    );
+    await waitFor(() => statusA === 'failed-room');
+    await clientA.close();
+
+    // Now simulate a silent peer (e.g. another guest or stalled host) joining without welcome.
+    const stalledHub = new MemoryHub<Envelope>();
+    stalledHub.join('silent-peer');
+    let statusB: ClientStatus = 'searching';
+    const clientB = new RoomClient(
+      stalledHub.join('stalled-client'),
+      { clientKey: 'stalled-key-1234' },
+      { onStatus: (s) => (statusB = s) },
+      false,
+      { helloRetryMs: 15, handshakeTimeoutMs: 50 },
+    );
+    await waitFor(() => statusB === 'failed-nat');
+    await clientB.close();
+  });
+
+  it('retries hello until the host replies with welcome', async () => {
+    const hub = new MemoryHub<Envelope>();
+    const hostPeer = hub.join('mock-host');
+    let helloCount = 0;
+    hostPeer.onMessage((from, env) => {
+      if (env.k === 'sys' && env.e === 'hello') {
+        helloCount += 1;
+        // Drop the first hello, answer on the retry.
+        if (helloCount >= 2) {
+          hostPeer.send(from, {
+            k: 'sys',
+            e: 'welcome',
+            p: { ok: true, memberId: 'm_1', hostKey: 'hk_1', gameId: 'splendor', claimed: false },
+          });
+        }
+      }
+    });
+
+    let status: ClientStatus = 'searching';
+    const client = new RoomClient(
+      hub.join('retry-client'),
+      { clientKey: 'retry-key-1234' },
+      { onStatus: (s) => (status = s) },
+      false,
+      { helloRetryMs: 20, handshakeTimeoutMs: 500 },
+    );
+    await waitFor(() => status === 'connected');
+    expect(helloCount).toBeGreaterThanOrEqual(2);
+    await client.close();
+    await hostPeer.close();
+  });
 });

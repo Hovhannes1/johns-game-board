@@ -11,6 +11,7 @@ import { online } from '@/games/splendor/lib/strings';
 import { roomCode } from '@/lib/protocol';
 import { BrowserRoomStore } from '@/platform/room/browser-store';
 import { useOnline } from '@/stores/online';
+import { Button } from '@/platform/ui/Dialog';
 import { ChatPanel } from './ChatPanel';
 import { JoinForm } from './JoinForm';
 import { Lobby } from './Lobby';
@@ -46,6 +47,7 @@ export function OnlineRoom({
   const {
     status,
     icePath,
+    diagnostics,
     isHosting,
     joining,
     endReason,
@@ -55,6 +57,7 @@ export function OnlineRoom({
     clockOffset,
     resumeHost,
     connectClient,
+    retryClient,
     disconnect,
     intent,
     send,
@@ -145,6 +148,13 @@ export function OnlineRoom({
     return <JoinForm code={resolvedCode} gameId={gameId} />;
   }
 
+  const diagLine = diagnostics ? (
+    <p className="text-xs text-parchment/55">
+      Relays open: {diagnostics.relaysOpen ?? '—'} · Peers discovered: {diagnostics.peersSeen}
+      {diagnostics.iceFailed ? ' · ICE failed' : ''}
+    </p>
+  ) : null;
+
   if (status === 'failed-room') {
     return (
       <Centered>
@@ -154,9 +164,15 @@ export function OnlineRoom({
         <p className="max-w-md text-sm text-parchment/75">
           Check the room code and make sure the host still has their browser tab open.
         </p>
-        <Link href={homeHref} className="text-brass underline-offset-4 hover:underline">
-          {online.ended.home}
-        </Link>
+        {diagLine}
+        <div className="flex items-center gap-3">
+          {resolvedCode && (
+            <Button onClick={() => retryClient(resolvedCode, gameId)}>Retry connection</Button>
+          )}
+          <Link href={homeHref} className="text-sm text-brass underline-offset-4 hover:underline">
+            {online.ended.home}
+          </Link>
+        </div>
       </Centered>
     );
   }
@@ -171,9 +187,15 @@ export function OnlineRoom({
           A strict NAT or firewall blocked the WebRTC connection. Try switching networks, disabling
           your VPN, or asking the host to share from another network.
         </p>
-        <Link href={homeHref} className="text-brass underline-offset-4 hover:underline">
-          {online.ended.home}
-        </Link>
+        {diagLine}
+        <div className="flex items-center gap-3">
+          {resolvedCode && (
+            <Button onClick={() => retryClient(resolvedCode, gameId)}>Retry connection</Button>
+          )}
+          <Link href={homeHref} className="text-sm text-brass underline-offset-4 hover:underline">
+            {online.ended.home}
+          </Link>
+        </div>
       </Centered>
     );
   }
@@ -188,12 +210,20 @@ export function OnlineRoom({
     return (
       <Centered>
         <p role="status">{label}</p>
-        <Link
-          href={homeHref}
-          className="text-sm text-parchment/70 underline-offset-4 hover:underline"
-        >
-          {online.join.back}
-        </Link>
+        {diagLine}
+        <div className="flex items-center gap-3">
+          {resolvedCode && !isHosting && (
+            <Button variant="ghost" onClick={() => retryClient(resolvedCode, gameId)}>
+              Retry
+            </Button>
+          )}
+          <Link
+            href={homeHref}
+            className="text-sm text-parchment/70 underline-offset-4 hover:underline"
+          >
+            {online.join.back}
+          </Link>
+        </div>
       </Centered>
     );
   }

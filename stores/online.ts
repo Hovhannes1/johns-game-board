@@ -3,13 +3,13 @@ import { getGameModule } from '@/platform/games/registry';
 import type { Envelope } from '@/platform/net/envelope';
 import { createRoomTransport } from '@/platform/net/factory';
 import { createLoopbackPair } from '@/platform/net/loopback';
-import type { IcePathKind } from '@/platform/net/transport';
+import type { IcePathKind, TransportDiagnostics } from '@/platform/net/transport';
 import {
   BrowserRoomStore,
   getOrCreateClientKey,
   saveClientHistory,
 } from '@/platform/room/browser-store';
-import type { ClientStatus, EndReason } from '@/platform/room/client';
+import type { ClientStatus, EndReason, RoomClientStatusInfo } from '@/platform/room/client';
 import { RoomClient } from '@/platform/room/client';
 import type { Room, RoomEvents } from '@/platform/room/host-room';
 import { HostRoomManager } from '@/platform/room/host-room';
@@ -45,6 +45,7 @@ interface VersionedView {
 interface OnlineState {
   status: ConnectionStatus;
   icePath: IcePathKind;
+  diagnostics: TransportDiagnostics | null;
   isHosting: boolean;
   joining: boolean;
   joinError: string | null;
@@ -59,6 +60,7 @@ interface OnlineState {
   ) => Promise<{ ok: true; code: string } | { ok: false; message: string }>;
   resumeHost: (code: string, gameId: string, includeTurn?: boolean) => Promise<boolean>;
   connectClient: (code: string, gameId: string, includeTurn?: boolean) => void;
+  retryClient: (code: string, gameId: string, includeTurn?: boolean) => void;
   submitJoin: (join: {
     name: string;
     color: SeatColorId;
@@ -111,13 +113,11 @@ function attachHostLifecycle(manager: HostRoomManager, room: Room) {
 
 export const useOnline = create<OnlineState>()((set, get) => {
   const wireClientCallbacks = () => ({
-    onStatus: (
-      status: ClientStatus,
-      info?: { code?: string; message?: string; path?: IcePathKind },
-    ) => {
+    onStatus: (status: ClientStatus, info?: RoomClientStatusInfo) => {
       set((s) => ({
         status,
         icePath: info?.path ?? s.icePath,
+        diagnostics: info?.diagnostics ?? s.diagnostics,
         joining: status === 'connecting' ? s.joining : false,
         joinError:
           status === 'rejected'
@@ -188,6 +188,7 @@ export const useOnline = create<OnlineState>()((set, get) => {
   return {
     status: 'idle',
     icePath: 'unknown',
+    diagnostics: null,
     isHosting: false,
     joining: false,
     joinError: null,
@@ -305,7 +306,31 @@ export const useOnline = create<OnlineState>()((set, get) => {
         set({
           status: 'searching',
           icePath: 'unknown',
+          diagnostics: null,
           isHosting: false,
+          joinError: null,
+          endReason: null,
+          code,
+          room: null,
+          view: null,
+          chat: [],
+        });
+        const transport = createRoomTransport({ gameId, code, isHost: false, includeTurn });
+        const clientKey = getOrCreateClientKey(code);
+        activeClient = new RoomClient(transport, { clientKey }, wireClientCallbacks(), false);
+      });
+    },
+
+    retryClient: (rawCode, gameId, includeTurn = true) => {
+      const code = rawCode.toUpperCase();
+      void teardown().then(() => {
+        activeCode = code;
+        set({
+          status: 'searching',
+          icePath: 'unknown',
+          diagnostics: null,
+          isHosting: false,
+          joining: false,
           joinError: null,
           endReason: null,
           code,
