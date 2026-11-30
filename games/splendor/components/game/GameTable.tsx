@@ -13,6 +13,7 @@ import type {
   RuleError,
 } from '@/games/splendor/engine';
 import { SEAT_COLORS } from '@/games/splendor/components/art/palette';
+import { FloatingChat } from '@/components/online/FloatingChat';
 import { Button } from '@/platform/ui/Dialog';
 import { addGem, removeGem, selectionToIntent } from '@/games/splendor/lib/selection';
 import type { GemSelection } from '@/games/splendor/lib/selection';
@@ -29,7 +30,6 @@ import {
   ReturnTokensDialog,
   RulesDialog,
 } from './dialogs';
-import { GameLog } from './GameLog';
 import { Market, NobleRow } from './Market';
 import { PlayerArea } from './PlayerArea';
 import { TableEffects } from './TableEffects';
@@ -277,12 +277,6 @@ export function GameTable({
               </div>
             </div>
 
-            {/* Chat matters more mid-game than the move history, so it comes first. */}
-            <div className="table-side" style={{ gridArea: 'side' }}>
-              {side}
-              <GameLog view={view} />
-            </div>
-
             <div
               className="grid min-w-0 gap-3 md:grid-cols-2 xl:grid-cols-1"
               style={{ gridArea: 'players' }}
@@ -321,6 +315,12 @@ export function GameTable({
               ))}
             </div>
           </div>
+
+          <FloatingChat
+            side={side}
+            openLabel={strings.table.chatOpen}
+            closeLabel={strings.table.chatClose}
+          />
 
           {current(cardChoice) && (
             <CardActionDialog

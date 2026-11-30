@@ -15,8 +15,6 @@ async function startGame(page: Page, names: string[]) {
 const takeButton = (page: Page, gem: string) =>
   page.getByRole('button', { name: new RegExp(`^Take ${gem} \\(`) });
 
-const log = (page: Page) => page.getByRole('region', { name: 'Game log' });
-
 test.beforeEach(async ({ page }) => {
   await page.goto('/splendor/local/');
   await page.evaluate(() => localStorage.clear());
@@ -28,22 +26,19 @@ test('plays several hot-seat turns and survives a reload', async ({ page }) => {
   // Anna takes three different gems.
   for (const gem of ['diamond', 'sapphire', 'emerald']) await takeButton(page, gem).click();
   await page.getByRole('button', { name: 'Take gems' }).click();
-  await expect(log(page)).toContainText('Anna took 1 diamond, 1 sapphire and 1 emerald.');
   await expect(page.getByRole('status').filter({ hasText: "Ben's turn" })).toBeVisible();
 
   // Ben takes two rubies.
   await takeButton(page, 'ruby').click();
   await takeButton(page, 'ruby').click();
   await page.getByRole('button', { name: 'Take gems' }).click();
-  await expect(log(page)).toContainText('Ben took 2 ruby.');
+  await expect(page.getByRole('status').filter({ hasText: "Anna's turn" })).toBeVisible();
 
   // Anna reserves blind from the level I deck and gets a gold.
   await page.getByRole('button', { name: /^Level I deck, 36 cards left/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Reserve from the Level I deck' });
   await dialog.getByRole('button', { name: 'Reserve' }).click();
   // The screen now shows Ben's view, where Anna's blind reserve stays secret.
-  const redacted = 'Anna reserved a Level I card from the deck and took 1 gold.';
-  await expect(log(page)).toContainText(redacted);
   // On phones, opponents' areas start collapsed.
   const show = page
     .getByRole('region', { name: /^Anna,/ })
@@ -54,16 +49,11 @@ test('plays several hot-seat turns and survives a reload', async ({ page }) => {
   // The game is saved locally and rebuilt from its action log after a reload.
   await page.reload();
   await expect(page.getByRole('status').filter({ hasText: "Ben's turn" })).toBeVisible();
-  await expect(log(page)).toContainText('Ben took 2 ruby.');
-  await expect(log(page)).toContainText(redacted);
 
   // On Anna's next turn she sees which card she reserved.
   await takeButton(page, 'onyx').click();
   await takeButton(page, 'onyx').click();
   await page.getByRole('button', { name: 'Take gems' }).click();
-  await expect(log(page)).toContainText(
-    /Anna reserved a Level I \w+ card from the deck and took 1 gold\./,
-  );
   await expect(page.getByRole('img', { name: 'Hidden Level I card' })).toBeHidden();
 });
 

@@ -63,11 +63,9 @@ body {
 }
 
 /*
- * Table layout (4.1). The bank always sits under the cards. Chat comes before
- * the game log.
- *   phones:   board, players, side (chat, log)
- *   laptops:  board + players | side
- *   wide:     board | players | side
+ * Table layout (4.1). The bank always sits under the cards.
+ *   phones & laptops: board, players
+ *   wide:             board | players
  */
 .table-layout {
   display: grid;
@@ -76,15 +74,7 @@ body {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'board'
-    'players'
-    'side';
-}
-
-.table-side {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  min-width: 0;
+    'players';
 }
 
 /* Never let the tray's hint text decide how wide the board column is. */
@@ -93,23 +83,10 @@ body {
   min-width: 100%;
 }
 
-@media (min-width: 1024px) {
-  .table-layout {
-    grid-template-columns: minmax(0, 1fr) 17.5rem;
-    grid-template-areas:
-      'board side'
-      'players side';
-  }
-  .table-side {
-    position: sticky;
-    top: 1rem;
-  }
-}
-
 @media (min-width: 1280px) {
   .table-layout {
-    grid-template-columns: auto minmax(0, 1fr) 17.5rem;
-    grid-template-areas: 'board players side';
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'board players';
   }
 }
 

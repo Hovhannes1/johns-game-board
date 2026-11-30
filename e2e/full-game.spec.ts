@@ -99,7 +99,6 @@ test('a complete hot-seat game reaches the end screen', async ({ page }, info) =
   const end = page.getByRole('dialog', { name: 'Game over' });
   await expect(end.getByText(/wins with|share the victory|ended early/)).toBeVisible();
   await expect(end.getByRole('table')).toContainText('Anna');
-  await expect(page.getByRole('region', { name: 'Game log' })).toContainText('Game over');
 
   // The final board can be inspected and the results reopened.
   await end.getByRole('button', { name: 'View final board' }).click();

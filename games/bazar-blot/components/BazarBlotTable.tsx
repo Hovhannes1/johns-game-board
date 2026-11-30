@@ -11,6 +11,7 @@ import type {
 } from '@/games/bazar-blot/engine';
 import { strings } from '@/games/bazar-blot/lib/strings';
 import type { OnlineTableProps } from '@/platform/games/table';
+import { FloatingChat } from '@/components/online/FloatingChat';
 import { Button, Dialog } from '@/platform/ui/Dialog';
 import { BiddingPanel } from './BiddingPanel';
 import { CardBackFan, PlayingCard } from './PlayingCard';
@@ -144,7 +145,6 @@ export function BazarBlotTable({
   const [error, setError] = useState<string | null>(null);
   const [confirmExit, setConfirmExit] = useState(false);
   const [seenRound, setSeenRound] = useState(0);
-  const [chatOpen, setChatOpen] = useState(false);
   const [roundEndSweep, setRoundEndSweep] = useState(false);
   const prevRoundsRef = useRef(view.rounds.length);
 
@@ -412,43 +412,11 @@ export function BazarBlotTable({
       </div>
 
       {/* Floating Collapsible Chat */}
-      {side && (
-        <div className="fixed right-3 bottom-3 z-40 flex flex-col items-end gap-2 sm:right-4 sm:bottom-4">
-          {chatOpen && (
-            <div className="w-80 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-brass/35 bg-felt-950/95 p-3 shadow-2xl backdrop-blur-sm">
-              <div className="mb-1 flex justify-end">
-                <button
-                  type="button"
-                  aria-label={strings.table.chatClose}
-                  onClick={() => setChatOpen(false)}
-                  className="rounded-md px-2 py-0.5 text-xs text-parchment/70 hover:bg-white/10 hover:text-parchment"
-                >
-                  ✕
-                </button>
-              </div>
-              {side}
-            </div>
-          )}
-          <button
-            type="button"
-            aria-label={chatOpen ? strings.table.chatClose : strings.table.chatOpen}
-            aria-expanded={chatOpen}
-            onClick={() => setChatOpen((o) => !o)}
-            className="flex size-11 items-center justify-center rounded-full border border-brass/50 bg-felt-900/95 text-brass shadow-lg transition-transform hover:scale-105 hover:bg-felt-900"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="size-5"
-            >
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-          </button>
-        </div>
-      )}
+      <FloatingChat
+        side={side}
+        openLabel={strings.table.chatOpen}
+        closeLabel={strings.table.chatClose}
+      />
 
       <RoundSummaryDialog
         summary={showSummary ? latestSummary : null}

@@ -85,6 +85,8 @@ export const strings = {
     supply: 'Bank',
     market: 'Development cards',
     log: 'Game log',
+    chatOpen: 'Open chat',
+    chatClose: 'Collapse chat',
     rules: 'Rules',
     exit: 'Leave game',
     showResults: 'Show results',

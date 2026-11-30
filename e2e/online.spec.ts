@@ -58,36 +58,28 @@ test('host and friend play an online P2P game in real time', async ({ browser },
   for (const gem of ['diamond', 'sapphire', 'emerald']) await takeButton(host, gem).click();
   await host.getByRole('button', { name: 'Take gems' }).click();
   await waitForVersion(friend, 1);
-  await expect(friend.getByRole('region', { name: 'Game log' })).toContainText(
-    'Anna took 1 diamond, 1 sapphire and 1 emerald.',
-  );
 
   // Ben reserves blind; Anna only sees a hidden card.
   await friend.getByRole('button', { name: /^Level II deck/ }).click();
   await friend.getByRole('dialog').getByRole('button', { name: 'Reserve' }).click();
   await waitForVersion(host, 2);
   await expect(host.getByRole('img', { name: 'Hidden Level II card' })).toBeVisible();
-  await expect(host.getByRole('region', { name: 'Game log' })).toContainText(
-    'Ben reserved a Level II card from the deck and took 1 gold.',
-  );
-  await expect(friend.getByRole('region', { name: 'Game log' })).toContainText(
-    /Ben reserved a Level II \w+ card/,
-  );
 
   // It is not Ben's turn any more: his bank buttons are inert.
   await expect(takeButton(friend, 'ruby')).toHaveAttribute('aria-disabled', 'true');
 
-  // Chat works both ways and renders text literally.
+  // Chat works both ways, shows unread badge when collapsed, and renders text literally.
+  await friend.getByRole('button', { name: 'Open chat' }).click();
   await friend.getByLabel('Chat message').fill('<b>hi</b> Anna');
   await friend.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(host.getByLabel('1 unread')).toBeVisible();
+  await host.getByRole('button', { name: 'Open chat' }).click();
+  await expect(host.getByLabel('1 unread')).toBeHidden();
   await expect(host.getByRole('region', { name: 'Chat' })).toContainText('<b>hi</b> Anna');
 
   // Reloading keeps the seat and the game.
   await friend.reload();
   await waitForVersion(friend, 2);
-  await expect(friend.getByRole('region', { name: 'Game log' })).toContainText(
-    /Ben reserved a Level II \w+ card/,
-  );
 
   await context.close();
 });

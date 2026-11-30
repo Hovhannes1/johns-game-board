@@ -31,7 +31,7 @@ export function GameLog({ view }: { view: GameView }) {
         ref={listRef}
         aria-live="polite"
         aria-relevant="additions"
-        className="max-h-[22rem] overflow-y-auto rounded-lg border border-parchment/10 bg-felt-900/70 p-3 text-sm leading-relaxed lg:max-h-[calc(100dvh-15rem)]"
+        className="max-h-72 overflow-y-auto rounded-lg border border-parchment/10 bg-felt-900/70 p-3 text-sm leading-relaxed"
       >
         {lines.length === 0 && <li className="text-parchment/50">{strings.log.empty}</li>}
         {lines.map((line) => (
