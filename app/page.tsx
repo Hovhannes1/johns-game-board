@@ -3,13 +3,20 @@ import { GemIcon } from '@/games/splendor/components/art/GemIcon';
 import { GEM_COLORS } from '@/games/splendor/engine';
 import { listGames } from '@/platform/games/registry';
 import { JoinCodeForm } from '@/components/online/JoinCodeForm';
-import { ResumeCard } from '@/components/platform/ResumeCard';
+import { RoomsMenu } from '@/components/platform/RoomsMenu';
+
+const EXTERNAL_GAMES = [
+  { title: 'Bang!', host: 'boardgamearena.com', url: 'https://en.boardgamearena.com/gamepanel?game=bang' },
+  { title: '7 Wonders', host: '7wonders-online.com', url: 'https://play.7wonders-online.com/' },
+  { title: 'Skull King', host: 'lastround.io', url: 'https://lastround.io/' },
+];
 
 export default function GalleryPage() {
   const games = listGames();
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-4xl flex-col items-center justify-center gap-10 px-6 py-12 text-center">
+    <main className="relative mx-auto flex min-h-dvh max-w-4xl flex-col items-center justify-center gap-10 px-6 py-12 text-center">
+      <RoomsMenu />
       <header className="flex flex-col items-center gap-3">
         <p className="text-xs tracking-[0.25em] text-brass/80 uppercase">Peer-to-Peer Tabletop</p>
         <h1 className="font-display text-5xl font-semibold tracking-wide text-brass sm:text-6xl">
@@ -59,12 +66,36 @@ export default function GalleryPage() {
             </div>
           </Link>
         ))}
+        <JoinCodeForm showGamePicker />
       </section>
 
-      <div className="flex w-full max-w-md flex-col gap-4">
-        <ResumeCard />
-        <JoinCodeForm showGamePicker />
-      </div>
+      <section aria-label="Play online elsewhere" className="flex w-full flex-col gap-4 text-left">
+        <div>
+          <h2 className="font-display text-2xl font-semibold text-brass">Play online elsewhere</h2>
+          <p className="text-sm text-parchment/70">
+            Free games on other sites. We just link you there.
+          </p>
+        </div>
+        <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {EXTERNAL_GAMES.map((g) => (
+            <a
+              key={g.title}
+              href={g.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col justify-between gap-3 rounded-2xl border border-brass/35 bg-felt-900/80 p-5 transition-colors hover:border-brass hover:bg-felt-900"
+            >
+              <div>
+                <h3 className="font-display text-xl font-semibold text-brass group-hover:underline">
+                  {g.title}
+                </h3>
+                <p className="mt-1 text-xs text-parchment/65">{g.host}</p>
+              </div>
+              <span className="text-sm font-semibold text-brass">Open site ↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
