@@ -6,7 +6,11 @@ import { JoinCodeForm } from '@/components/online/JoinCodeForm';
 import { RoomsMenu } from '@/components/platform/RoomsMenu';
 
 const EXTERNAL_GAMES = [
-  { title: 'Bang!', host: 'boardgamearena.com', url: 'https://en.boardgamearena.com/gamepanel?game=bang' },
+  {
+    title: 'Bang!',
+    host: 'boardgamearena.com',
+    url: 'https://en.boardgamearena.com/gamepanel?game=bang',
+  },
   { title: '7 Wonders', host: '7wonders-online.com', url: 'https://play.7wonders-online.com/' },
   { title: 'Skull King', host: 'lastround.io', url: 'https://lastround.io/' },
 ];

@@ -529,6 +529,8 @@ export class HostRoomManager<State = unknown> {
 
   private commit(room: Room<State>, next: State): void {
     const mod = this.gameOf(room);
+    const prevStatus = room.status;
+    const prevDeadline = room.deadline;
     room.state = next;
     // Record the engine's normalized copy of the action, never the raw client payload.
     const last = mod.lastAction(next);
@@ -548,7 +550,9 @@ export class HostRoomManager<State = unknown> {
     this.persist(room);
     this.schedule(room);
     this.events.gameChanged(room);
-    this.events.roomChanged(room);
+    if (room.status !== prevStatus || room.deadline !== prevDeadline) {
+      this.events.roomChanged(room);
+    }
   }
 
   /** Plays safe moves until the current player's turn is over (timer or auto-skip). */

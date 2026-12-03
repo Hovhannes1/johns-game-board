@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  autoIntent,
   explainIntentForViewer,
   getLegalActions,
   getPublicView,
   legalIntentsForViewer,
 } from './index';
+import { VIEW_LOG_LIMIT } from './view';
 import { act, newGame, setTokens } from './testing/helpers';
 import { LEVELS } from './types';
 
@@ -80,6 +82,19 @@ describe('hidden information (FR-20, FR-21)', () => {
     expect(state.supply.ruby).toBe(4);
     expect(state.players[0]!.tokens.ruby).toBe(0);
     expect(state.market[1][0]).not.toBeNull();
+  });
+
+  it('caps view.log to recent entries while preserving total gemsTaken', () => {
+    let state = newGame(2);
+    state = act(state, 'p1', { type: 'TAKE_TWO', color: 'ruby' });
+    for (let i = 0; i < 10; i++) {
+      const pid = state.players[state.currentPlayerIndex]!.id;
+      state = act(state, pid, autoIntent(state, pid)!);
+    }
+    const view = getPublicView(state, 'p1');
+    expect(state.log.length).toBe(11);
+    expect(view.log).toHaveLength(VIEW_LOG_LIMIT);
+    expect(view.players[0]!.gemsTaken).toBeGreaterThanOrEqual(2);
   });
 });
 

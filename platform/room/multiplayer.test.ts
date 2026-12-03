@@ -486,4 +486,47 @@ describe('P2P HostRuntime + RoomClient', () => {
     await client.close();
     await hostPeer.close();
   });
+
+  it('sends ack before game:view and skips room:state on untimed mid-game moves', async () => {
+    const { hub, hostUi, runtime } = createHostedRoom({
+      settings: { turnTimer: 0, seatOrder: 'joined', firstPlayer: 'firstSeat' },
+    });
+    await waitFor(() => hostUi.status === 'connected');
+
+    const bob = attachClient(hub, 'p-order', {
+      clientKey: 'order-key-1234',
+      join: { name: 'Bob', color: 'teal', spectator: false },
+    });
+    await waitFor(() => bob.status === 'connected' && bob.room !== null);
+    await bob.client.send('lobby:ready', { ready: true });
+    await hostUi.client.send('host:start', {});
+    await waitFor(() => hostUi.view !== null && bob.view !== null);
+
+    let bobRoomUpdates = 0;
+    const origRoom = bob.room;
+    Object.defineProperty(bob, 'room', {
+      get: () => origRoom,
+      set: () => {
+        bobRoomUpdates += 1;
+      },
+    });
+
+    const events: string[] = [];
+    const ackPromise = hostUi.client
+      .send('game:intent', { version: 0, intent: { type: 'TAKE_TWO', color: 'ruby' } })
+      .then((r) => {
+        events.push('ack');
+        return r;
+      });
+    await waitFor(() => hostUi.view!.version === 1 && bob.view!.version === 1);
+    events.push('views-settled');
+    const ack = await ackPromise;
+    expect(ack.ok).toBe(true);
+    expect(events[0]).toBe('ack');
+    expect(bobRoomUpdates).toBe(0);
+
+    await bob.client.close();
+    await hostUi.client.close();
+    await runtime.close();
+  });
 });

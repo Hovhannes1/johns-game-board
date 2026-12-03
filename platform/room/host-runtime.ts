@@ -64,6 +64,9 @@ export class HostRuntime {
   private readonly intentEnvelopeSchema: z.ZodType<{ version: number; intent: unknown }>;
   private readonly heartbeatTimer: ReturnType<typeof setInterval>;
   private lastFinishedVersion = -1;
+  private deferBroadcasts = false;
+  private dirtyRoom = false;
+  private dirtyGame = false;
 
   constructor(
     private readonly manager: HostRoomManager,
@@ -101,10 +104,14 @@ export class HostRuntime {
   createRoomEvents(): RoomEvents {
     return {
       roomChanged: (r) => {
-        if (r.id === this.room.id) this.pushRoomAll();
+        if (r.id !== this.room.id) return;
+        if (this.deferBroadcasts) this.dirtyRoom = true;
+        else this.pushRoomAll();
       },
       gameChanged: (r) => {
-        if (r.id === this.room.id) this.pushGameAll();
+        if (r.id !== this.room.id) return;
+        if (this.deferBroadcasts) this.dirtyGame = true;
+        else this.pushGameAll();
       },
       chat: (r, message) => {
         if (r.id === this.room.id) this.broadcast('chat:message', message);
@@ -178,8 +185,11 @@ export class HostRuntime {
     if (view) this.sendEvt(session, 'game:view', view);
   }
 
-  private pushGameAll(): void {
-    for (const s of this.peers.values()) this.pushGame(s);
+  private pushGameAll(first?: PeerSession): void {
+    if (first) this.pushGame(first);
+    for (const s of this.peers.values()) {
+      if (s !== first) this.pushGame(s);
+    }
     if (this.room.status === 'finished' && this.room.state) {
       const v = this.game.versionOf(this.room.state);
       if (v !== this.lastFinishedVersion) {
@@ -422,6 +432,7 @@ export class HostRuntime {
     const notHost: Result = { ok: false, code: 'NOT_HOST', message: serverErrors.NOT_HOST };
 
     let result: Result;
+    this.deferBroadcasts = true;
     try {
       if (event === 'game:intent') {
         const parsed = this.intentEnvelopeSchema.safeParse(payload);
@@ -490,15 +501,27 @@ export class HostRuntime {
         });
       }
     } catch {
+      this.deferBroadcasts = false;
+      this.dirtyGame = false;
+      this.dirtyRoom = false;
       return reply({
         ok: false,
         error: { code: 'SERVER_ERROR', message: 'Something went wrong.' },
       });
     }
+    this.deferBroadcasts = false;
+    const sendGame = this.dirtyGame;
+    const sendRoom = this.dirtyRoom;
+    this.dirtyGame = false;
+    this.dirtyRoom = false;
 
     if (result.ok) {
       reply({ ok: true });
+      if (sendGame) this.pushGameAll(session);
+      if (sendRoom) this.pushRoomAll();
     } else {
+      if (sendGame) this.pushGameAll();
+      if (sendRoom) this.pushRoomAll();
       reply({ ok: false, error: { code: result.code, message: result.message } });
       if (result.code === 'STALE_VERSION') this.pushGame(session);
     }

@@ -284,14 +284,6 @@ export function EndGameDialog({
   const top = result.standings[0]!;
   const winners = result.winners.map(name);
 
-  const gemsTaken = new Map<string, number>();
-  for (const entry of view.log) {
-    for (const e of entry.events) {
-      if (e.type === 'TOKENS_TAKEN')
-        gemsTaken.set(e.playerId, (gemsTaken.get(e.playerId) ?? 0) + sumCounts(e.tokens));
-    }
-  }
-
   const headline =
     result.tieBreak === 'shared'
       ? strings.endGame.shared(joinList(winners), top.points)
@@ -345,7 +337,7 @@ export function EndGameDialog({
                   <td className="py-1 pr-3">{s.purchasedCount}</td>
                   <td className="py-1 pr-3">{p?.nobles.length ?? 0}</td>
                   <td className="py-1 pr-3">{p?.turnsTaken ?? 0}</td>
-                  <td className="py-1">{gemsTaken.get(s.playerId) ?? 0}</td>
+                  <td className="py-1">{p?.gemsTaken ?? 0}</td>
                 </tr>
               );
             })}

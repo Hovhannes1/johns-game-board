@@ -38,6 +38,7 @@ export interface PlayerView {
   reserved: ReservedCardView[];
   nobles: NobleDef[];
   turnsTaken: number;
+  gemsTaken: number;
 }
 
 /** What one participant may see (FR-20). Never contains the seed or deck order. */
@@ -77,6 +78,8 @@ function redactEntry(entry: LogEntry, viewerId: string | null): LogEntry {
   };
 }
 
+export const VIEW_LOG_LIMIT = 8;
+
 /**
  * Per-viewer redacted view (FR-20, FR-21). Face-up reserves are public; blind
  * reserves are visible only to their owner. Pass null for a spectator.
@@ -85,6 +88,15 @@ export function getPublicView(state: GameState, viewerId: string | null): GameVi
   const { catalog } = state;
   const card = (id: string) => cardById(catalog, id);
   const slots = (ids: (string | null)[]) => ids.map((id) => (id === null ? null : card(id)));
+
+  const gemsTaken = new Map<string, number>();
+  for (const entry of state.log) {
+    for (const e of entry.events) {
+      if (e.type === 'TOKENS_TAKEN') {
+        gemsTaken.set(e.playerId, (gemsTaken.get(e.playerId) ?? 0) + sumCounts(e.tokens));
+      }
+    }
+  }
 
   return {
     viewerId,
@@ -121,8 +133,10 @@ export function getPublicView(state: GameState, viewerId: string | null): GameVi
       }),
       nobles: p.nobles.map((id) => nobleById(catalog, id)),
       turnsTaken: p.turnsTaken,
+      gemsTaken: gemsTaken.get(p.id) ?? 0,
     })),
-    log: state.log.map((entry) => redactEntry(entry, viewerId)),
+    // shortcut: caps view.log to VIEW_LOG_LIMIT entries so GameView stays <16 KB inline on Trystero, send deltas if full in-game log returns
+    log: state.log.slice(-VIEW_LOG_LIMIT).map((entry) => redactEntry(entry, viewerId)),
     result: state.result,
   };
 }
