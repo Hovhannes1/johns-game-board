@@ -17,4 +17,8 @@ export const bigTablePack: CardPack = {
   nobles: basePack.nobles,
 };
 
+/** Picks the right card pack for the given player count. */
+export const packFor = (playerCount: number): CardPack =>
+  playerCount > 4 ? bigTablePack : basePack;
+
 export { packSchema, parsePack } from './schema';

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { basePack } from '@/games/splendor/data';
+import { packFor } from '@/games/splendor/data';
 import { actionsFromLog, applyAction, createGame, replayGame } from '@/games/splendor/engine';
 import type {
   ActionIntent,
@@ -40,7 +40,11 @@ function randomSeed(): string {
 function newGame(seats: PlayerSeat[], randomStart: boolean): GameState {
   const seed = randomSeed();
   return createGame(
-    { players: seats, pack: basePack, ...(randomStart ? {} : { startingPlayerIndex: 0 }) },
+    {
+      players: seats,
+      pack: packFor(seats.length),
+      ...(randomStart ? {} : { startingPlayerIndex: 0 }),
+    },
     seed,
   );
 }
@@ -61,7 +65,11 @@ function restore(saved: unknown): GameState | null {
     const s = saved as SavedGame | null;
     if (!s || !Array.isArray(s.seats) || !Array.isArray(s.actions)) return null;
     return replayGame(
-      { players: s.seats, pack: basePack, startingPlayerIndex: s.startingPlayerIndex },
+      {
+        players: s.seats,
+        pack: packFor(s.seats.length),
+        startingPlayerIndex: s.startingPlayerIndex,
+      },
       s.seed,
       s.actions,
     );

@@ -1,4 +1,4 @@
-import { basePack, bigTablePack } from '@/games/splendor/data';
+import { packFor } from '@/games/splendor/data';
 import {
   applyAction,
   autoIntent,
@@ -10,8 +10,6 @@ import type { ActionIntent, GameAction, GameState, GameView } from '@/games/sple
 import { strings } from '@/games/splendor/lib/strings';
 import { intentSchema } from '@/games/splendor/protocol';
 import type { GameModule } from '@/platform/games/types';
-
-const packFor = (playerCount: number) => (playerCount > 4 ? bigTablePack : basePack);
 
 export const splendorModule: GameModule<GameState, ActionIntent, GameAction, GameView> = {
   id: 'splendor',
