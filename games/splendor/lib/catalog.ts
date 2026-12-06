@@ -1,4 +1,4 @@
-import { basePack } from '@/games/splendor/data';
+import { basePack, bigTablePack } from '@/games/splendor/data';
 import type { CardDef, CardPack, NobleDef } from '@/games/splendor/engine';
 
 /**
@@ -10,7 +10,10 @@ export interface Catalog {
   noble(id: string): NobleDef | undefined;
 }
 
-const packs: Record<string, CardPack> = { [basePack.id]: basePack };
+const packs: Record<string, CardPack> = {
+  [basePack.id]: basePack,
+  [bigTablePack.id]: bigTablePack,
+};
 const cache = new Map<string, Catalog>();
 
 export function catalogFor(packId: string): Catalog {

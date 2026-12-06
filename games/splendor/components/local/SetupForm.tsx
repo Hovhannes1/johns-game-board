@@ -16,7 +16,9 @@ interface SetupFormProps {
 /** Hot-seat setup: player count, names and who goes first. */
 export function SetupForm({ onStart }: SetupFormProps) {
   const [count, setCount] = useState(2);
-  const [names, setNames] = useState<string[]>(() => [1, 2, 3, 4].map(strings.setup.defaultName));
+  const [names, setNames] = useState<string[]>(() =>
+    [1, 2, 3, 4, 5, 6, 7].map(strings.setup.defaultName),
+  );
   const [randomStart, setRandomStart] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const formId = useId();
@@ -48,7 +50,7 @@ export function SetupForm({ onStart }: SetupFormProps) {
       <fieldset>
         <legend className="mb-2 text-sm font-semibold">{strings.setup.playerCount}</legend>
         <div className="flex gap-2">
-          {[2, 3, 4].map((n) => (
+          {[2, 3, 4, 5, 6, 7].map((n) => (
             <label
               key={n}
               className={`cursor-pointer rounded-lg border px-4 py-2 text-sm has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-brass ${count === n ? 'border-brass bg-brass/15' : 'border-parchment/25'}`}

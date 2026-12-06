@@ -1,0 +1,749 @@
+{
+  "format": "splendor-card-pack@1",
+  "id": "big-table",
+  "version": "1.0.0",
+  "name": "Splendor Big Table (5-7 Players)",
+  "cards": [
+    {
+      "id": "L1-diamond-09",
+      "level": 1,
+      "bonus": "diamond",
+      "points": 0,
+      "cost": {
+        "emerald": 2,
+        "ruby": 1
+      }
+    },
+    {
+      "id": "L1-diamond-10",
+      "level": 1,
+      "bonus": "diamond",
+      "points": 0,
+      "cost": {
+        "sapphire": 2,
+        "emerald": 2
+      }
+    },
+    {
+      "id": "L1-diamond-11",
+      "level": 1,
+      "bonus": "diamond",
+      "points": 0,
+      "cost": {
+        "sapphire": 2,
+        "emerald": 1,
+        "ruby": 1
+      }
+    },
+    {
+      "id": "L1-diamond-12",
+      "level": 1,
+      "bonus": "diamond",
+      "points": 0,
+      "cost": {
+        "emerald": 2,
+        "ruby": 2,
+        "onyx": 1
+      }
+    },
+    {
+      "id": "L1-diamond-13",
+      "level": 1,
+      "bonus": "diamond",
+      "points": 0,
+      "cost": {
+        "diamond": 1,
+        "sapphire": 1,
+        "emerald": 1,
+        "ruby": 2
+      }
+    },
+    {
+      "id": "L1-diamond-14",
+      "level": 1,
+      "bonus": "diamond",
+      "points": 1,
+      "cost": {
+        "sapphire": 4
+      }
+    },
+    {
+      "id": "L1-emerald-09",
+      "level": 1,
+      "bonus": "emerald",
+      "points": 0,
+      "cost": {
+        "onyx": 2,
+        "diamond": 1
+      }
+    },
+    {
+      "id": "L1-emerald-10",
+      "level": 1,
+      "bonus": "emerald",
+      "points": 0,
+      "cost": {
+        "ruby": 2,
+        "onyx": 2
+      }
+    },
+    {
+      "id": "L1-emerald-11",
+      "level": 1,
+      "bonus": "emerald",
+      "points": 0,
+      "cost": {
+        "ruby": 2,
+        "onyx": 1,
+        "diamond": 1
+      }
+    },
+    {
+      "id": "L1-emerald-12",
+      "level": 1,
+      "bonus": "emerald",
+      "points": 0,
+      "cost": {
+        "onyx": 2,
+        "diamond": 2,
+        "sapphire": 1
+      }
+    },
+    {
+      "id": "L1-emerald-13",
+      "level": 1,
+      "bonus": "emerald",
+      "points": 0,
+      "cost": {
+        "emerald": 1,
+        "ruby": 1,
+        "onyx": 1,
+        "diamond": 2
+      }
+    },
+    {
+      "id": "L1-emerald-14",
+      "level": 1,
+      "bonus": "emerald",
+      "points": 1,
+      "cost": {
+        "ruby": 4
+      }
+    },
+    {
+      "id": "L1-onyx-09",
+      "level": 1,
+      "bonus": "onyx",
+      "points": 0,
+      "cost": {
+        "sapphire": 2,
+        "emerald": 1
+      }
+    },
+    {
+      "id": "L1-onyx-10",
+      "level": 1,
+      "bonus": "onyx",
+      "points": 0,
+      "cost": {
+        "diamond": 2,
+        "sapphire": 2
+      }
+    },
+    {
+      "id": "L1-onyx-11",
+      "level": 1,
+      "bonus": "onyx",
+      "points": 0,
+      "cost": {
+        "diamond": 2,
+        "sapphire": 1,
+        "emerald": 1
+      }
+    },
+    {
+      "id": "L1-onyx-12",
+      "level": 1,
+      "bonus": "onyx",
+      "points": 0,
+      "cost": {
+        "sapphire": 2,
+        "emerald": 2,
+        "ruby": 1
+      }
+    },
+    {
+      "id": "L1-onyx-13",
+      "level": 1,
+      "bonus": "onyx",
+      "points": 0,
+      "cost": {
+        "onyx": 1,
+        "diamond": 1,
+        "sapphire": 1,
+        "emerald": 2
+      }
+    },
+    {
+      "id": "L1-onyx-14",
+      "level": 1,
+      "bonus": "onyx",
+      "points": 1,
+      "cost": {
+        "diamond": 4
+      }
+    },
+    {
+      "id": "L1-ruby-09",
+      "level": 1,
+      "bonus": "ruby",
+      "points": 0,
+      "cost": {
+        "diamond": 2,
+        "sapphire": 1
+      }
+    },
+    {
+      "id": "L1-ruby-10",
+      "level": 1,
+      "bonus": "ruby",
+      "points": 0,
+      "cost": {
+        "onyx": 2,
+        "diamond": 2
+      }
+    },
+    {
+      "id": "L1-ruby-11",
+      "level": 1,
+      "bonus": "ruby",
+      "points": 0,
+      "cost": {
+        "onyx": 2,
+        "diamond": 1,
+        "sapphire": 1
+      }
+    },
+    {
+      "id": "L1-ruby-12",
+      "level": 1,
+      "bonus": "ruby",
+      "points": 0,
+      "cost": {
+        "diamond": 2,
+        "sapphire": 2,
+        "emerald": 1
+      }
+    },
+    {
+      "id": "L1-ruby-13",
+      "level": 1,
+      "bonus": "ruby",
+      "points": 0,
+      "cost": {
+        "ruby": 1,
+        "onyx": 1,
+        "diamond": 1,
+        "sapphire": 2
+      }
+    },
+    {
+      "id": "L1-ruby-14",
+      "level": 1,
+      "bonus": "ruby",
+      "points": 1,
+      "cost": {
+        "onyx": 4
+      }
+    },
+    {
+      "id": "L1-sapphire-09",
+      "level": 1,
+      "bonus": "sapphire",
+      "points": 0,
+      "cost": {
+        "ruby": 2,
+        "onyx": 1
+      }
+    },
+    {
+      "id": "L1-sapphire-10",
+      "level": 1,
+      "bonus": "sapphire",
+      "points": 0,
+      "cost": {
+        "emerald": 2,
+        "ruby": 2
+      }
+    },
+    {
+      "id": "L1-sapphire-11",
+      "level": 1,
+      "bonus": "sapphire",
+      "points": 0,
+      "cost": {
+        "emerald": 2,
+        "ruby": 1,
+        "onyx": 1
+      }
+    },
+    {
+      "id": "L1-sapphire-12",
+      "level": 1,
+      "bonus": "sapphire",
+      "points": 0,
+      "cost": {
+        "ruby": 2,
+        "onyx": 2,
+        "diamond": 1
+      }
+    },
+    {
+      "id": "L1-sapphire-13",
+      "level": 1,
+      "bonus": "sapphire",
+      "points": 0,
+      "cost": {
+        "sapphire": 1,
+        "emerald": 1,
+        "ruby": 1,
+        "onyx": 2
+      }
+    },
+    {
+      "id": "L1-sapphire-14",
+      "level": 1,
+      "bonus": "sapphire",
+      "points": 1,
+      "cost": {
+        "emerald": 4
+      }
+    },
+    {
+      "id": "L2-diamond-07",
+      "level": 2,
+      "bonus": "diamond",
+      "points": 1,
+      "cost": {
+        "diamond": 2,
+        "emerald": 3,
+        "ruby": 2
+      }
+    },
+    {
+      "id": "L2-diamond-08",
+      "level": 2,
+      "bonus": "diamond",
+      "points": 1,
+      "cost": {
+        "sapphire": 3,
+        "emerald": 3,
+        "onyx": 2
+      }
+    },
+    {
+      "id": "L2-diamond-09",
+      "level": 2,
+      "bonus": "diamond",
+      "points": 2,
+      "cost": {
+        "sapphire": 3,
+        "emerald": 3
+      }
+    },
+    {
+      "id": "L2-diamond-10",
+      "level": 2,
+      "bonus": "diamond",
+      "points": 2,
+      "cost": {
+        "sapphire": 4,
+        "emerald": 2,
+        "ruby": 1
+      }
+    },
+    {
+      "id": "L2-diamond-11",
+      "level": 2,
+      "bonus": "diamond",
+      "points": 3,
+      "cost": {
+        "emerald": 6
+      }
+    },
+    {
+      "id": "L2-emerald-07",
+      "level": 2,
+      "bonus": "emerald",
+      "points": 1,
+      "cost": {
+        "emerald": 2,
+        "onyx": 3,
+        "diamond": 2
+      }
+    },
+    {
+      "id": "L2-emerald-08",
+      "level": 2,
+      "bonus": "emerald",
+      "points": 1,
+      "cost": {
+        "ruby": 3,
+        "onyx": 3,
+        "sapphire": 2
+      }
+    },
+    {
+      "id": "L2-emerald-09",
+      "level": 2,
+      "bonus": "emerald",
+      "points": 2,
+      "cost": {
+        "ruby": 3,
+        "onyx": 3
+      }
+    },
+    {
+      "id": "L2-emerald-10",
+      "level": 2,
+      "bonus": "emerald",
+      "points": 2,
+      "cost": {
+        "ruby": 4,
+        "onyx": 2,
+        "diamond": 1
+      }
+    },
+    {
+      "id": "L2-emerald-11",
+      "level": 2,
+      "bonus": "emerald",
+      "points": 3,
+      "cost": {
+        "onyx": 6
+      }
+    },
+    {
+      "id": "L2-onyx-07",
+      "level": 2,
+      "bonus": "onyx",
+      "points": 1,
+      "cost": {
+        "onyx": 2,
+        "sapphire": 3,
+        "emerald": 2
+      }
+    },
+    {
+      "id": "L2-onyx-08",
+      "level": 2,
+      "bonus": "onyx",
+      "points": 1,
+      "cost": {
+        "diamond": 3,
+        "sapphire": 3,
+        "ruby": 2
+      }
+    },
+    {
+      "id": "L2-onyx-09",
+      "level": 2,
+      "bonus": "onyx",
+      "points": 2,
+      "cost": {
+        "diamond": 3,
+        "sapphire": 3
+      }
+    },
+    {
+      "id": "L2-onyx-10",
+      "level": 2,
+      "bonus": "onyx",
+      "points": 2,
+      "cost": {
+        "diamond": 4,
+        "sapphire": 2,
+        "emerald": 1
+      }
+    },
+    {
+      "id": "L2-onyx-11",
+      "level": 2,
+      "bonus": "onyx",
+      "points": 3,
+      "cost": {
+        "sapphire": 6
+      }
+    },
+    {
+      "id": "L2-ruby-07",
+      "level": 2,
+      "bonus": "ruby",
+      "points": 1,
+      "cost": {
+        "ruby": 2,
+        "diamond": 3,
+        "sapphire": 2
+      }
+    },
+    {
+      "id": "L2-ruby-08",
+      "level": 2,
+      "bonus": "ruby",
+      "points": 1,
+      "cost": {
+        "onyx": 3,
+        "diamond": 3,
+        "emerald": 2
+      }
+    },
+    {
+      "id": "L2-ruby-09",
+      "level": 2,
+      "bonus": "ruby",
+      "points": 2,
+      "cost": {
+        "onyx": 3,
+        "diamond": 3
+      }
+    },
+    {
+      "id": "L2-ruby-10",
+      "level": 2,
+      "bonus": "ruby",
+      "points": 2,
+      "cost": {
+        "onyx": 4,
+        "diamond": 2,
+        "sapphire": 1
+      }
+    },
+    {
+      "id": "L2-ruby-11",
+      "level": 2,
+      "bonus": "ruby",
+      "points": 3,
+      "cost": {
+        "diamond": 6
+      }
+    },
+    {
+      "id": "L2-sapphire-07",
+      "level": 2,
+      "bonus": "sapphire",
+      "points": 1,
+      "cost": {
+        "sapphire": 2,
+        "ruby": 3,
+        "onyx": 2
+      }
+    },
+    {
+      "id": "L2-sapphire-08",
+      "level": 2,
+      "bonus": "sapphire",
+      "points": 1,
+      "cost": {
+        "emerald": 3,
+        "ruby": 3,
+        "diamond": 2
+      }
+    },
+    {
+      "id": "L2-sapphire-09",
+      "level": 2,
+      "bonus": "sapphire",
+      "points": 2,
+      "cost": {
+        "emerald": 3,
+        "ruby": 3
+      }
+    },
+    {
+      "id": "L2-sapphire-10",
+      "level": 2,
+      "bonus": "sapphire",
+      "points": 2,
+      "cost": {
+        "emerald": 4,
+        "ruby": 2,
+        "onyx": 1
+      }
+    },
+    {
+      "id": "L2-sapphire-11",
+      "level": 2,
+      "bonus": "sapphire",
+      "points": 3,
+      "cost": {
+        "ruby": 6
+      }
+    },
+    {
+      "id": "L3-diamond-05",
+      "level": 3,
+      "bonus": "diamond",
+      "points": 3,
+      "cost": {
+        "diamond": 3,
+        "emerald": 5,
+        "ruby": 3,
+        "onyx": 3
+      }
+    },
+    {
+      "id": "L3-diamond-06",
+      "level": 3,
+      "bonus": "diamond",
+      "points": 4,
+      "cost": {
+        "sapphire": 6,
+        "emerald": 3,
+        "ruby": 3
+      }
+    },
+    {
+      "id": "L3-diamond-07",
+      "level": 3,
+      "bonus": "diamond",
+      "points": 5,
+      "cost": {
+        "sapphire": 7,
+        "emerald": 3
+      }
+    },
+    {
+      "id": "L3-emerald-05",
+      "level": 3,
+      "bonus": "emerald",
+      "points": 3,
+      "cost": {
+        "emerald": 3,
+        "onyx": 5,
+        "diamond": 3,
+        "sapphire": 3
+      }
+    },
+    {
+      "id": "L3-emerald-06",
+      "level": 3,
+      "bonus": "emerald",
+      "points": 4,
+      "cost": {
+        "ruby": 6,
+        "onyx": 3,
+        "diamond": 3
+      }
+    },
+    {
+      "id": "L3-emerald-07",
+      "level": 3,
+      "bonus": "emerald",
+      "points": 5,
+      "cost": {
+        "ruby": 7,
+        "onyx": 3
+      }
+    },
+    {
+      "id": "L3-onyx-05",
+      "level": 3,
+      "bonus": "onyx",
+      "points": 3,
+      "cost": {
+        "onyx": 3,
+        "sapphire": 5,
+        "emerald": 3,
+        "ruby": 3
+      }
+    },
+    {
+      "id": "L3-onyx-06",
+      "level": 3,
+      "bonus": "onyx",
+      "points": 4,
+      "cost": {
+        "diamond": 6,
+        "sapphire": 3,
+        "emerald": 3
+      }
+    },
+    {
+      "id": "L3-onyx-07",
+      "level": 3,
+      "bonus": "onyx",
+      "points": 5,
+      "cost": {
+        "diamond": 7,
+        "sapphire": 3
+      }
+    },
+    {
+      "id": "L3-ruby-05",
+      "level": 3,
+      "bonus": "ruby",
+      "points": 3,
+      "cost": {
+        "ruby": 3,
+        "diamond": 5,
+        "sapphire": 3,
+        "emerald": 3
+      }
+    },
+    {
+      "id": "L3-ruby-06",
+      "level": 3,
+      "bonus": "ruby",
+      "points": 4,
+      "cost": {
+        "onyx": 6,
+        "diamond": 3,
+        "sapphire": 3
+      }
+    },
+    {
+      "id": "L3-ruby-07",
+      "level": 3,
+      "bonus": "ruby",
+      "points": 5,
+      "cost": {
+        "onyx": 7,
+        "diamond": 3
+      }
+    },
+    {
+      "id": "L3-sapphire-05",
+      "level": 3,
+      "bonus": "sapphire",
+      "points": 3,
+      "cost": {
+        "sapphire": 3,
+        "ruby": 5,
+        "onyx": 3,
+        "diamond": 3
+      }
+    },
+    {
+      "id": "L3-sapphire-06",
+      "level": 3,
+      "bonus": "sapphire",
+      "points": 4,
+      "cost": {
+        "emerald": 6,
+        "ruby": 3,
+        "onyx": 3
+      }
+    },
+    {
+      "id": "L3-sapphire-07",
+      "level": 3,
+      "bonus": "sapphire",
+      "points": 5,
+      "cost": {
+        "emerald": 7,
+        "ruby": 3
+      }
+    }
+  ],
+  "nobles": []
+}

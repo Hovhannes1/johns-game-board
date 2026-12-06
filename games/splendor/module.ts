@@ -1,4 +1,4 @@
-import { basePack } from '@/games/splendor/data';
+import { basePack, bigTablePack } from '@/games/splendor/data';
 import {
   applyAction,
   autoIntent,
@@ -11,19 +11,21 @@ import { strings } from '@/games/splendor/lib/strings';
 import { intentSchema } from '@/games/splendor/protocol';
 import type { GameModule } from '@/platform/games/types';
 
+const packFor = (playerCount: number) => (playerCount > 4 ? bigTablePack : basePack);
+
 export const splendorModule: GameModule<GameState, ActionIntent, GameAction, GameView> = {
   id: 'splendor',
   title: strings.appName,
   tagline: strings.tagline,
   minPlayers: 2,
-  maxPlayers: 4,
+  maxPlayers: 7,
   intentSchema,
 
   create(config, seed) {
     return createGame(
       {
         players: config.players,
-        pack: basePack,
+        pack: packFor(config.players.length),
         ...(config.startingPlayerIndex === undefined
           ? {}
           : { startingPlayerIndex: config.startingPlayerIndex }),
@@ -41,7 +43,7 @@ export const splendorModule: GameModule<GameState, ActionIntent, GameAction, Gam
     return replayGame(
       {
         players: record.seats,
-        pack: basePack,
+        pack: packFor(record.seats.length),
         ...(record.startingPlayerIndex === undefined
           ? {}
           : { startingPlayerIndex: record.startingPlayerIndex }),

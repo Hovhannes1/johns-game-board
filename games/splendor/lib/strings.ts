@@ -22,7 +22,7 @@ export const strings = {
 
   home: {
     hotseat: 'Play on this device',
-    hotseatHint: 'Hot-seat: 2 to 4 players share one screen.',
+    hotseatHint: 'Hot-seat: 2 to 7 players share one screen.',
     online: 'Play online with friends',
     onlineHint: 'Rooms and invites are coming in the next milestone.',
   },

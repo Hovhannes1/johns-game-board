@@ -85,6 +85,7 @@ export const SEAT_COLOR_HEX = {
   violet: '#8f7ad6',
   sky: '#5aa9e6',
   lime: '#9bc53d',
+  coral: '#e08b54',
 } as const;
 
 /** Default colors by seat index (hot-seat play). */
@@ -93,6 +94,9 @@ export const SEAT_COLORS = [
   SEAT_COLOR_HEX.teal,
   SEAT_COLOR_HEX.rose,
   SEAT_COLOR_HEX.violet,
+  SEAT_COLOR_HEX.sky,
+  SEAT_COLOR_HEX.lime,
+  SEAT_COLOR_HEX.coral,
 ] as const;
 
 /** Stable small hash for deterministic per-card art variation. */

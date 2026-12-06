@@ -8,7 +8,7 @@ import { z } from 'zod';
 // Primitives
 // ---------------------------------------------------------------------------
 
-export const SEAT_COLOR_IDS = ['brass', 'teal', 'rose', 'violet', 'sky', 'lime'] as const;
+export const SEAT_COLOR_IDS = ['brass', 'teal', 'rose', 'violet', 'sky', 'lime', 'coral'] as const;
 export type SeatColorId = (typeof SEAT_COLOR_IDS)[number];
 
 export const EMOTES = ['👍', '👏', '😄', '😮', '🤔', '😅', '💎', '🎉'] as const;
@@ -56,7 +56,7 @@ export const TURN_TIMERS = [0, 60, 120, 180] as const;
 export const DISCONNECT_SKIPS = [0, 60, 180, 300] as const;
 
 export const roomSettingsSchema = z.strictObject({
-  maxPlayers: z.union([z.literal(2), z.literal(3), z.literal(4)]),
+  maxPlayers: z.number().int().min(2).max(7),
   /** Seconds per turn; 0 = off. On timeout the host plays a safe move. */
   turnTimer: z.union(TURN_TIMERS.map((n) => z.literal(n))),
   seatOrder: z.enum(['random', 'joined']),

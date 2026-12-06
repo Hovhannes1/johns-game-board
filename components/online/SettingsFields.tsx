@@ -63,7 +63,7 @@ export function SettingsFields({
   const mod = gameId ? getGameModule(gameId) : undefined;
   const minP = mod?.minPlayers ?? 2;
   const maxP = mod?.maxPlayers ?? 4;
-  const playerChoices = ([2, 3, 4] as const).filter((n) => n >= minP && n <= maxP);
+  const playerChoices = [2, 3, 4, 5, 6, 7].filter((n) => n >= minP && n <= maxP);
   const set = <K extends keyof RoomSettings>(key: K, v: RoomSettings[K]) =>
     onChange({ ...value, [key]: v });
   const setOption = (key: string, v: GameOptionValue) =>

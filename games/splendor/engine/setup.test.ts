@@ -1,29 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { basePack } from '../data';
+import { basePack, bigTablePack } from '../data';
 import { createGame, GEM_COLORS, getPublicView } from './index';
 import { allCardIds, newGame, SEED, seats } from './testing/helpers';
 
 describe('setup (2.2)', () => {
   const expectations = [
-    { players: 2, gems: 4, nobles: 3 },
-    { players: 3, gems: 5, nobles: 4 },
-    { players: 4, gems: 7, nobles: 5 },
-  ];
+    { players: 2, gems: 4, gold: 5, nobles: 3, pack: basePack, decks: [36, 26, 16] },
+    { players: 3, gems: 5, gold: 5, nobles: 4, pack: basePack, decks: [36, 26, 16] },
+    { players: 4, gems: 7, gold: 5, nobles: 5, pack: basePack, decks: [36, 26, 16] },
+    { players: 5, gems: 9, gold: 6, nobles: 6, pack: bigTablePack, decks: [66, 51, 31] },
+    { players: 6, gems: 10, gold: 7, nobles: 7, pack: bigTablePack, decks: [66, 51, 31] },
+    { players: 7, gems: 11, gold: 8, nobles: 8, pack: bigTablePack, decks: [66, 51, 31] },
+  ] as const;
 
-  for (const { players, gems, nobles } of expectations) {
+  for (const { players, gems, gold, nobles, pack, decks } of expectations) {
     it(`sets up a ${players}-player game`, () => {
-      const state = newGame(players);
+      const state = createGame({ players: seats(players), pack }, SEED);
       for (const color of GEM_COLORS) expect(state.supply[color]).toBe(gems);
-      expect(state.supply.gold).toBe(5);
+      expect(state.supply.gold).toBe(gold);
       expect(state.nobles).toHaveLength(nobles);
       expect(new Set(state.nobles).size).toBe(nobles);
       for (const level of [1, 2, 3] as const) {
         expect(state.market[level]).toHaveLength(4);
         expect(state.market[level].every((id) => id !== null)).toBe(true);
       }
-      expect(state.decks[1]).toHaveLength(36);
-      expect(state.decks[2]).toHaveLength(26);
-      expect(state.decks[3]).toHaveLength(16);
+      expect(state.decks[1]).toHaveLength(decks[0]);
+      expect(state.decks[2]).toHaveLength(decks[1]);
+      expect(state.decks[3]).toHaveLength(decks[2]);
       expect(state.players).toHaveLength(players);
       for (const p of state.players) {
         expect(Object.values(p.tokens).every((n) => n === 0)).toBe(true);
@@ -79,8 +82,8 @@ describe('setup (2.2)', () => {
 
   it('rejects invalid configurations', () => {
     const pack = basePack;
-    expect(() => createGame({ players: seats(1), pack }, SEED)).toThrow(/2 to 4/);
-    expect(() => createGame({ players: seats(5), pack }, SEED)).toThrow(/2 to 4/);
+    expect(() => createGame({ players: seats(1), pack }, SEED)).toThrow(/2 to 7/);
+    expect(() => createGame({ players: seats(8), pack }, SEED)).toThrow(/2 to 7/);
     expect(() =>
       createGame(
         {

@@ -35,7 +35,7 @@ export function CreateRoomForm({ gameId = 'splendor' }: { gameId?: string }) {
   const [hostColor, setHostColor] = useState<SeatColorId>('brass');
   const [settings, setSettings] = useState<RoomSettings>(() => ({
     ...DEFAULT_SETTINGS,
-    maxPlayers: (mod?.maxPlayers ?? 4) as 2 | 3 | 4,
+    maxPlayers: mod?.maxPlayers ?? 4,
     ...(mod?.options ? { gameOptions: { ...mod.options.defaults } } : {}),
   }));
   const [error, setError] = useState<string | null>(null);

@@ -4,7 +4,7 @@
  * Set FUZZ_GAMES to run more (or fewer) games.
  */
 import { describe, expect, it } from 'vitest';
-import { basePack } from '../data';
+import { basePack, bigTablePack } from '../data';
 import {
   applyAction,
   createGame,
@@ -23,7 +23,6 @@ import { LEVELS } from './types';
 // 1,000 games locally keeps `npm test` quick; CI runs 5,000.
 const TOTAL_GAMES = Number(process.env.FUZZ_GAMES ?? 1000);
 const MAX_ACTIONS = 5000;
-const ALL_CARD_IDS = basePack.cards.map((c) => c.id).sort();
 
 function seedFor(n: number): string {
   return n.toString(16).padStart(8, '0').repeat(8);
@@ -33,6 +32,7 @@ function checkInvariants(
   state: GameState,
   initialSupply: GameState['supply'],
   initialNobles: string[],
+  expectedCardIds: readonly string[],
 ) {
   // Tokens are conserved and never negative.
   for (const color of TOKEN_COLORS) {
@@ -42,7 +42,7 @@ function checkInvariants(
     for (const p of state.players) expect(p.tokens[color]).toBeGreaterThanOrEqual(0);
   }
   // Every card is in exactly one place.
-  expect(allCardIds(state).sort()).toEqual(ALL_CARD_IDS);
+  expect(allCardIds(state).sort()).toEqual(expectedCardIds);
   // Nobles are conserved.
   const nobles = [...state.nobles, ...state.players.flatMap((p) => p.nobles)].sort();
   expect(nobles).toEqual([...initialNobles].sort());
@@ -101,11 +101,13 @@ function tryGarbage(state: GameState, rng: Rng) {
 }
 
 function runGames(playerCount: number, games: number, offset: number) {
+  const pack = playerCount > 4 ? bigTablePack : basePack;
+  const expectedCardIds = pack.cards.map((c) => c.id).sort();
   const outcomes = { targetReached: 0, stalemate: 0, actions: 0 };
   for (let g = 0; g < games; g++) {
     const seed = seedFor(offset + g);
     const rng = createRng(seedFor(0xfffff - offset - g));
-    let state = createGame({ players: seats(playerCount), pack: basePack }, seed);
+    let state = createGame({ players: seats(playerCount), pack }, seed);
     const initialSupply = { ...state.supply };
     const initialNobles = [...state.nobles];
     // Mostly purchase-biased play, with some fully uniform games to reach odd corners.
@@ -118,13 +120,13 @@ function runGames(playerCount: number, games: number, offset: number) {
       if (!result.ok) return outcomes;
       state = result.state;
       if (deepCheck) {
-        checkInvariants(state, initialSupply, initialNobles);
+        checkInvariants(state, initialSupply, initialNobles, expectedCardIds);
         checkViews(state);
         tryGarbage(state, rng);
       }
     }
 
-    checkInvariants(state, initialSupply, initialNobles);
+    checkInvariants(state, initialSupply, initialNobles, expectedCardIds);
     expect(state.status).toBe('finished');
     const result = state.result!;
     outcomes[result.reason] += 1;
@@ -151,8 +153,8 @@ function runGames(playerCount: number, games: number, offset: number) {
 }
 
 describe('random-play fuzzing', () => {
-  const perCount = Math.ceil(TOTAL_GAMES / 3);
-  for (const [index, playerCount] of [2, 3, 4].entries()) {
+  const perCount = Math.ceil(TOTAL_GAMES / 6);
+  for (const [index, playerCount] of [2, 3, 4, 5, 6, 7].entries()) {
     it(
       `plays ${perCount} random ${playerCount}-player games to completion`,
       { timeout: 600_000 },

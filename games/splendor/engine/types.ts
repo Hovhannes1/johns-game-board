@@ -54,7 +54,8 @@ export interface RuleSet {
   takeTwoMinSupply: number;
   /** Face-up cards per level. */
   marketSize: number;
-  goldTokens: number;
+  /** Gold tokens, keyed by player count. */
+  goldByPlayers: Record<number, number>;
   /** Tokens per gem color, keyed by player count. */
   gemTokensByPlayers: Record<number, number>;
   /** Nobles revealed, keyed by player count. */

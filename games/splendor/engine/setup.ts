@@ -47,8 +47,9 @@ export function createGame(config: GameConfig, seed: string): GameState {
   validateConfig(config, playerCount, rules.minPlayers, rules.maxPlayers);
 
   const gemsPerColor = rules.gemTokensByPlayers[playerCount];
+  const goldCount = rules.goldByPlayers[playerCount];
   const nobleCount = rules.noblesByPlayers[playerCount];
-  if (gemsPerColor === undefined || nobleCount === undefined) {
+  if (gemsPerColor === undefined || goldCount === undefined || nobleCount === undefined) {
     throw new Error(`Rules define no setup for ${playerCount} players`);
   }
 
@@ -73,7 +74,7 @@ export function createGame(config: GameConfig, seed: string): GameState {
 
   const supply = emptyTokens();
   for (const color of GEM_COLORS) supply[color] = gemsPerColor;
-  supply.gold = rules.goldTokens;
+  supply.gold = goldCount;
 
   const players: PlayerState[] = config.players.map((seat) => ({
     id: seat.id,
