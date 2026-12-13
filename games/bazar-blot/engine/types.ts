@@ -37,6 +37,10 @@ export interface Contract {
   kaput: boolean;
   /** 0 = base, 1 = Kontra, 2 = Rekontra */
   kontra: 0 | 1 | 2;
+  /** Seat that declared Kontra (when kontra >= 1). */
+  kontraBy?: number | null;
+  /** Seat that declared Rekontra (when kontra === 2). */
+  rekontraBy?: number | null;
 }
 
 export type ComboKind = 'TERZ' | 'FIFTY' | 'HUNDRED' | 'FOUR' | 'FOUR_EIGHTS';
@@ -85,6 +89,7 @@ export interface RoundSummary {
   blotTeam?: TeamIndex | null;
   awarded?: [number, number];
   totalsAfter: [number, number];
+  finalTrick?: CompletedTrick;
 }
 
 export type ActionIntent =

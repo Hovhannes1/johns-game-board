@@ -225,6 +225,9 @@ describe('bazar-blot bidding', () => {
     ).state;
     expect(state.phase).toBe('playing');
     expect(state.contract?.kontra).toBe(2);
+    expect(state.contract?.seat).toBe(0);
+    expect(state.contract?.kontraBy).toBe(1);
+    expect(state.contract?.rekontraBy).toBe(0);
     expect(state.currentSeat).toBe(0); // leader is nextSeat(dealer=3) = 0
   });
 });
@@ -566,5 +569,55 @@ describe('bazar-blot view redaction, autoIntent & replay', () => {
     );
     expect(replayed).toEqual(state);
     expect(CARD_IDS).toHaveLength(32);
+  });
+
+  it('archives Round 1 finalTrick on RoundSummary and resets lastTrick to null for Round 2', () => {
+    let state = createGame(
+      { players: SEATS, startingPlayerIndex: 0, options: { targetScore: 301 } },
+      SEED,
+    );
+    state = (
+      applyAction(state, { type: 'BID', value: 8, strain: 'H', kaput: false, playerId: 'p0' }) as {
+        ok: true;
+        state: GameState;
+      }
+    ).state;
+    while (state.roundNo === 1) {
+      const cur = state.players[state.currentSeat]!.id;
+      const intent = autoIntent(state, cur)!;
+      const res = applyAction(state, { ...intent, playerId: cur });
+      expect(res.ok).toBe(true);
+      if (res.ok) state = res.state;
+    }
+
+    expect(state.roundNo).toBe(2);
+    expect(state.phase).toBe('bidding');
+    const viewAtR2Bidding = getPublicView(state, 'p0');
+    expect(viewAtR2Bidding.lastTrick).toBeNull();
+    expect(viewAtR2Bidding.rounds[0]?.finalTrick?.plays).toHaveLength(4);
+
+    // Complete Round 2 bidding -> enter Round 2 playing phase
+    const bidder = state.players[state.currentSeat]!.id;
+    state = (
+      applyAction(state, {
+        type: 'BID',
+        value: 8,
+        strain: 'S',
+        kaput: false,
+        playerId: bidder,
+      }) as {
+        ok: true;
+        state: GameState;
+      }
+    ).state;
+    while (state.phase !== 'playing') {
+      const cur = state.players[state.currentSeat]!.id;
+      state = (
+        applyAction(state, { type: 'PASS', playerId: cur }) as { ok: true; state: GameState }
+      ).state;
+    }
+
+    const viewAtR2PlayStart = getPublicView(state, 'p0');
+    expect(viewAtR2PlayStart.lastTrick).toBeNull();
   });
 });

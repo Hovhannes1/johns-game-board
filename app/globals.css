@@ -95,6 +95,21 @@ body {
   outline-offset: 2px;
 }
 
+/* Bazar Blot: soft pulse on the name box of whoever's turn it is. */
+@keyframes blot-turn-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(201 162 74 / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 0.5em rgb(201 162 74 / 0);
+  }
+}
+
+.blot-turn-glow {
+  animation: blot-turn-glow 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

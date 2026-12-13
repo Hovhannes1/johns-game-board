@@ -155,7 +155,10 @@ export function getPublicView(state: GameState, viewerId: string | null): GameVi
       blot: blotRevealed,
     },
     scores: [...state.scores] as [number, number],
-    rounds: state.rounds.map((r) => ({ ...r })),
+    rounds: state.rounds.map((r) => ({
+      ...r,
+      ...(r.finalTrick ? { finalTrick: { ...r.finalTrick, plays: [...r.finalTrick.plays] } } : {}),
+    })),
     result: state.result ? { ...state.result } : null,
   };
 }

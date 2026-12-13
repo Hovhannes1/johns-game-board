@@ -28,11 +28,11 @@ export const strings = {
     BOY: 'Boy (No Trump)',
   } satisfies Record<Strain, string>,
   combos: {
-    TERZ: 'Terz (20)',
+    TERZ: 'Terz',
     FIFTY: '50',
     HUNDRED: '100',
-    FOUR: 'Four of a kind',
-    FOUR_EIGHTS: 'Four 8s (cancels combos)',
+    FOUR: '4×',
+    FOUR_EIGHTS: '4×8',
   } satisfies Record<ComboKind, string>,
   bidding: {
     title: 'Bazar',

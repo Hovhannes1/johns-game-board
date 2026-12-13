@@ -33,6 +33,7 @@ function startNewRound(state: GameState, dealer: number): void {
   };
   state.contract = null;
   state.trick = { leader: firstSeat, plays: [] };
+  state.lastTrick = null;
   state.captured = { points: [0, 0], tricks: [0, 0] };
   state.combos = {
     bySeat: [[], [], [], []],
@@ -42,7 +43,11 @@ function startNewRound(state: GameState, dealer: number): void {
   };
 }
 
-function finalizeContract(state: GameState, kontra: 0 | 1 | 2): void {
+function finalizeContract(
+  state: GameState,
+  kontra: 0 | 1 | 2,
+  rekontraBy: number | null = null,
+): void {
   const high = state.bidding.high!;
   const contract: Contract = {
     seat: high.seat,
@@ -51,6 +56,8 @@ function finalizeContract(state: GameState, kontra: 0 | 1 | 2): void {
     strain: high.bid.strain,
     kaput: high.bid.kaput,
     kontra,
+    kontraBy: kontra >= 1 ? state.bidding.kontraBy : null,
+    rekontraBy: kontra === 2 ? rekontraBy : null,
   };
   state.contract = contract;
   state.phase = 'playing';
@@ -115,7 +122,7 @@ export function applyAction(state: GameState, action: GameAction): ApplyResult {
       return { ok: false, error: ruleError('CANNOT_REKONTRA') };
     }
     next.bidding.calls.push({ seat, type: 'REKONTRA' });
-    finalizeContract(next, 2);
+    finalizeContract(next, 2, seat);
     return { ok: true, state: next };
   }
 
@@ -252,16 +259,19 @@ export function applyAction(state: GameState, action: GameAction): ApplyResult {
 
     // Round complete (all 8 tricks played)
     const scoresBefore: [number, number] = [next.scores[0], next.scores[1]];
-    const summary = scoreRound({
-      roundNo: next.roundNo,
-      dealer: next.dealer,
-      contract: next.contract,
-      trickPoints: next.captured.points,
-      tricksWon: next.captured.tricks,
-      validCombos: next.combos.resolved.valid,
-      blot: next.combos.blot,
-      scoresBefore,
-    });
+    const summary = {
+      ...scoreRound({
+        roundNo: next.roundNo,
+        dealer: next.dealer,
+        contract: next.contract,
+        trickPoints: next.captured.points,
+        tricksWon: next.captured.tricks,
+        validCombos: next.combos.resolved.valid,
+        blot: next.combos.blot,
+        scoresBefore,
+      }),
+      ...(next.lastTrick ? { finalTrick: next.lastTrick } : {}),
+    };
     next.scores = [...summary.totalsAfter] as [number, number];
     next.rounds.push(summary);
 
