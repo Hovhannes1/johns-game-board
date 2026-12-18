@@ -362,6 +362,14 @@ function ledSuitLabel(ledSuit: Suit | null): string {
   return `${strings.suitSymbols[ledSuit]} ${strings.suits[ledSuit]}`;
 }
 
+function ledSuitTone(ledSuit: Suit | null): string {
+  if (ledSuit === 'Y') return 'text-[#fde047]';
+  if (ledSuit === 'B') return 'text-[#60a5fa]';
+  if (ledSuit === 'R') return 'text-[#f87171]';
+  if (ledSuit === 'K') return 'text-parchment';
+  return 'text-brass';
+}
+
 export function PirateKingTable({
   view,
   onIntent,
@@ -639,7 +647,7 @@ export function PirateKingTable({
                 <div className="flex items-center gap-2 rounded-full border border-parchment/15 bg-felt-950/75 px-3 py-0.5 text-[clamp(0.68rem,1.35vmin,0.92rem)] font-semibold tracking-wider text-parchment/75 uppercase">
                   <span>{strings.table.trickLabel(displayedTrickNo, activeHandNo)}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="text-brass">
+                  <span className={activeCompletedTrick ? 'text-brass' : ledSuitTone(view.ledSuit)}>
                     {activeCompletedTrick
                       ? `Won by ${view.players[activeCompletedTrick.winner]?.name}${
                           activeCompletedTrick.bonus > 0 ? ` (+${activeCompletedTrick.bonus})` : ''

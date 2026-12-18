@@ -20,10 +20,10 @@ const SUIT_THEME: Record<
   { text: string; badgeBg: string; border: string; faceTint: string }
 > = {
   Y: {
-    text: 'text-[#b45309]',
-    badgeBg: 'bg-[#fef3c7]',
-    border: 'border-[#d97706]/55',
-    faceTint: 'bg-[#fffdf7]',
+    text: 'text-[#422006]',
+    badgeBg: 'bg-[#fde047]',
+    border: 'border-[#eab308]',
+    faceTint: 'bg-[#fde047]',
   },
   B: {
     text: 'text-[#1d4ed8]',
