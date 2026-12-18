@@ -22,11 +22,16 @@ const config = [
   },
   {
     // The rules engine must stay pure: no framework, network, or Node I/O (FR-15).
-    files: ['games/splendor/engine/**/*.ts', 'games/bazar-blot/engine/**/*.ts'],
+    files: [
+      'games/splendor/engine/**/*.ts',
+      'games/bazar-blot/engine/**/*.ts',
+      'games/pirate-king/engine/**/*.ts',
+    ],
     ignores: [
       'games/splendor/engine/**/*.test.ts',
       'games/splendor/engine/testing/**',
       'games/bazar-blot/engine/**/*.test.ts',
+      'games/pirate-king/engine/**/*.test.ts',
     ],
     rules: {
       'no-restricted-imports': [

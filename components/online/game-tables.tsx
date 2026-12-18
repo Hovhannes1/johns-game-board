@@ -2,6 +2,7 @@
 
 import type { ComponentType } from 'react';
 import { BazarBlotTable } from '@/games/bazar-blot/components/BazarBlotTable';
+import { PirateKingTable } from '@/games/pirate-king/components/PirateKingTable';
 import { GameTable } from '@/games/splendor/components/game/GameTable';
 import type { OnlineTableProps } from '@/platform/games/table';
 
@@ -9,4 +10,5 @@ import type { OnlineTableProps } from '@/platform/games/table';
 export const gameTables: Record<string, ComponentType<OnlineTableProps<any, any>>> = {
   splendor: GameTable,
   'bazar-blot': BazarBlotTable,
+  'pirate-king': PirateKingTable,
 };

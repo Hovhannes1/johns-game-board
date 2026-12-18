@@ -12,7 +12,6 @@ const EXTERNAL_GAMES = [
     url: 'https://en.boardgamearena.com/gamepanel?game=bang',
   },
   { title: '7 Wonders', host: '7wonders-online.com', url: 'https://play.7wonders-online.com/' },
-  { title: 'Skull King', host: 'lastround.io', url: 'https://lastround.io/' },
 ];
 
 export default function GalleryPage() {
@@ -53,6 +52,14 @@ export default function GalleryPage() {
                   <span className="text-[#e05252]">♥</span>
                   <span className="text-[#e05252]">♦</span>
                   <span>♣</span>
+                </div>
+              )}
+              {game.id === 'pirate-king' && (
+                <div aria-hidden="true" className="flex gap-2 text-2xl leading-none">
+                  <span className="text-brass">👑</span>
+                  <span>☠</span>
+                  <span className="text-[#38bdf8]">⚓</span>
+                  <span className="text-[#f87171]">⚔</span>
                 </div>
               )}
               <div>
