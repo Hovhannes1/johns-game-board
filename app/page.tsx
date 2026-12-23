@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { SuitIcon } from '@/games/aramazd/components/PlayingCard';
+import { COLORS as ARAMAZD_COLORS } from '@/games/aramazd/engine';
 import { GemIcon } from '@/games/splendor/components/art/GemIcon';
 import { GEM_COLORS } from '@/games/splendor/engine';
 import { listGames } from '@/platform/games/registry';
@@ -60,6 +62,13 @@ export default function GalleryPage() {
                   <span>☠</span>
                   <span className="text-[#38bdf8]">⚓</span>
                   <span className="text-[#f87171]">⚔</span>
+                </div>
+              )}
+              {game.id === 'aramazd' && (
+                <div aria-hidden="true" className="flex gap-2">
+                  {ARAMAZD_COLORS.map((c) => (
+                    <SuitIcon key={c} color={c} detail className="size-6" />
+                  ))}
                 </div>
               )}
               <div>

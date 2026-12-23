@@ -26,12 +26,14 @@ const config = [
       'games/splendor/engine/**/*.ts',
       'games/bazar-blot/engine/**/*.ts',
       'games/pirate-king/engine/**/*.ts',
+      'games/aramazd/engine/**/*.ts',
     ],
     ignores: [
       'games/splendor/engine/**/*.test.ts',
       'games/splendor/engine/testing/**',
       'games/bazar-blot/engine/**/*.test.ts',
       'games/pirate-king/engine/**/*.test.ts',
+      'games/aramazd/engine/**/*.test.ts',
     ],
     rules: {
       'no-restricted-imports': [
