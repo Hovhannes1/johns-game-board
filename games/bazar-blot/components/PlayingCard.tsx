@@ -167,12 +167,12 @@ function CardCenter({ rank, symbol, size }: { rank: Rank; symbol: string; size: 
 }
 
 const SIZE_CLASSES: Record<CardSize, string> = {
-  xs: 'h-[var(--blot-mini-h,2.4rem)] w-[var(--blot-mini-w,1.7rem)] rounded-[calc(var(--blot-mini-w,1.7rem)*0.14)]',
+  xs: 'h-[var(--ct-mini-h,2.4rem)] w-[var(--ct-mini-w,1.7rem)] rounded-[calc(var(--ct-mini-w,1.7rem)*0.14)]',
   combo:
     'h-[var(--blot-combo-h,3.6rem)] w-[var(--blot-combo-w,2.55rem)] rounded-[calc(var(--blot-combo-w,2.55rem)*0.12)]',
   trick:
-    'h-[var(--blot-trick-h,7rem)] w-[var(--blot-trick-w,5rem)] rounded-[calc(var(--blot-trick-w,5rem)*0.09)]',
-  md: 'h-[var(--blot-hand-h,7.5rem)] w-[var(--blot-hand-w,5.3rem)] rounded-[calc(var(--blot-hand-w,5.3rem)*0.09)]',
+    'h-[var(--ct-center-h,7rem)] w-[var(--ct-center-w,5rem)] rounded-[calc(var(--ct-center-w,5rem)*0.09)]',
+  md: 'h-[var(--ct-hand-h,7.5rem)] w-[var(--ct-hand-w,5.3rem)] rounded-[calc(var(--ct-hand-w,5.3rem)*0.09)]',
 };
 
 const INNER_PADDING: Record<CardSize, string> = {
@@ -265,41 +265,4 @@ export function PlayingCard({
   }
 
   return <div className={baseClass}>{content}</div>;
-}
-
-export function CardBackFan({
-  count,
-  orientation = 'horizontal',
-}: {
-  count: number;
-  orientation?: 'horizontal' | 'vertical';
-}) {
-  const shown = Math.min(count, 8);
-  if (shown <= 0) return null;
-  const isVertical = orientation === 'vertical';
-  return (
-    <div aria-hidden="true" className={`flex items-center ${isVertical ? 'flex-col' : 'flex-row'}`}>
-      {Array.from({ length: shown }).map((_, i) => (
-        <div
-          key={i}
-          style={
-            isVertical
-              ? {
-                  width: 'var(--blot-opp-h, 4.8rem)',
-                  height: 'var(--blot-opp-w, 3.4rem)',
-                  marginTop: i > 0 ? 'calc(var(--blot-opp-w, 3.4rem) * -0.58)' : undefined,
-                }
-              : {
-                  width: 'var(--blot-opp-w, 3.4rem)',
-                  height: 'var(--blot-opp-h, 4.8rem)',
-                  marginLeft: i > 0 ? 'calc(var(--blot-opp-w, 3.4rem) * -0.52)' : undefined,
-                }
-          }
-          className="rounded-lg border border-brass/65 bg-[#1a2b4c] p-[3px] shadow-md"
-        >
-          <div className="h-full w-full rounded-sm border border-brass/30 bg-[repeating-linear-gradient(45deg,rgba(201,168,76,0.18)_0_3px,transparent_3px_6px)]" />
-        </div>
-      ))}
-    </div>
-  );
 }

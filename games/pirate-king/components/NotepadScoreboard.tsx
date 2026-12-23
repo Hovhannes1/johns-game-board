@@ -31,7 +31,7 @@ export function NotepadScoreboard({ view }: { view: GameView }) {
     <div
       ref={rootRef}
       className="relative flex flex-col items-end"
-      style={{ fontSize: 'var(--pk-fs-score, 0.8rem)' }}
+      style={{ fontSize: 'var(--ct-fs-score, 0.8rem)' }}
     >
       <button
         type="button"

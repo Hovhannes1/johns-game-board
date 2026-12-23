@@ -9,10 +9,10 @@ import { strings } from '@/games/pirate-king/lib/strings';
 export type CardSize = 'xs' | 'trick' | 'md';
 
 const SIZE_CLASSES: Record<CardSize, string> = {
-  xs: 'h-[var(--pk-mini-h,2.4rem)] w-[var(--pk-mini-w,1.7rem)] rounded-[calc(var(--pk-mini-w,1.7rem)*0.14)]',
+  xs: 'h-[var(--ct-mini-h,2.4rem)] w-[var(--ct-mini-w,1.7rem)] rounded-[calc(var(--ct-mini-w,1.7rem)*0.14)]',
   trick:
-    'h-[var(--pk-trick-h,6.8rem)] w-[var(--pk-trick-w,4.8rem)] rounded-[calc(var(--pk-trick-w,4.8rem)*0.1)]',
-  md: 'h-[var(--pk-hand-h,7.2rem)] w-[var(--pk-hand-w,5.05rem)] rounded-[calc(var(--pk-hand-w,5.05rem)*0.1)]',
+    'h-[var(--ct-center-h,6.8rem)] w-[var(--ct-center-w,4.8rem)] rounded-[calc(var(--ct-center-w,4.8rem)*0.1)]',
+  md: 'h-[var(--ct-hand-h,7.2rem)] w-[var(--ct-hand-w,5.05rem)] rounded-[calc(var(--ct-hand-w,5.05rem)*0.1)]',
 };
 
 const SUIT_THEME: Record<
@@ -270,26 +270,4 @@ export function PlayingCard({
   }
 
   return <div className={baseClass}>{content}</div>;
-}
-
-export function CardBackFan({ count }: { count: number }) {
-  const shown = Math.min(count, 10);
-  if (shown <= 0) return null;
-  return (
-    <div aria-hidden="true" className="flex items-center">
-      {Array.from({ length: shown }).map((_, i) => (
-        <div
-          key={i}
-          style={{
-            width: 'var(--pk-opp-w, 2.5rem)',
-            height: 'var(--pk-opp-h, 3.55rem)',
-            marginLeft: i > 0 ? 'calc(var(--pk-opp-w, 2.5rem) * -0.62)' : undefined,
-          }}
-          className="rounded-md border border-brass/60 bg-[#162238] p-[2px] shadow-md"
-        >
-          <div className="h-full w-full rounded-xs border border-brass/25 bg-[repeating-linear-gradient(45deg,rgba(201,162,74,0.16)_0_3px,transparent_3px_6px)]" />
-        </div>
-      ))}
-    </div>
-  );
 }

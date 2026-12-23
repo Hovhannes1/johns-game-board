@@ -31,7 +31,7 @@ export function Scorepad({ view }: { view: GameView }) {
     <div
       ref={rootRef}
       className="relative flex flex-col items-end"
-      style={{ fontSize: 'var(--ar-fs-score, 0.8rem)' }}
+      style={{ fontSize: 'var(--ct-fs-score, 0.8rem)' }}
     >
       <button
         type="button"
