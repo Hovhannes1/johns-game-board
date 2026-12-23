@@ -53,6 +53,7 @@ interface OnlineState {
   code: string | null;
   room: RoomView | null;
   view: VersionedView | null;
+  gameSeq: number;
   chat: ChatMessage[];
   clockOffset: number;
   hostCreate: (
@@ -132,7 +133,11 @@ export const useOnline = create<OnlineState>()((set, get) => {
       const view = raw as VersionedView;
       const current = get().view;
       if (current && view.version < current.version && view.status === current.status) return;
-      set({ view });
+      const isNewMatch =
+        current !== null &&
+        (view.version < current.version ||
+          (current.status === 'finished' && view.status === 'playing'));
+      set((s) => ({ view, gameSeq: isNewMatch ? s.gameSeq + 1 : s.gameSeq }));
     },
     onChatHistory: (chat: ChatMessage[]) => set({ chat }),
     onChatMessage: (message: ChatMessage) => set({ chat: [...get().chat, message].slice(-150) }),
@@ -196,6 +201,7 @@ export const useOnline = create<OnlineState>()((set, get) => {
     code: null,
     room: null,
     view: null,
+    gameSeq: 0,
     chat: [],
     clockOffset: 0,
 
@@ -240,6 +246,7 @@ export const useOnline = create<OnlineState>()((set, get) => {
         code: created.room.code,
         room: null,
         view: null,
+        gameSeq: 0,
         chat: [],
       });
 
@@ -288,6 +295,7 @@ export const useOnline = create<OnlineState>()((set, get) => {
         code,
         room: null,
         view: null,
+        gameSeq: 0,
         chat: [],
       });
 

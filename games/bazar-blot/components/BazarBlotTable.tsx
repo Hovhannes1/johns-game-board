@@ -602,6 +602,8 @@ export function BazarBlotTable({
 
   const latestSummary = view.rounds.at(-1) ?? null;
   const latestRoundNo = latestSummary?.roundNo ?? 0;
+  const effectiveSeenRound = latestRoundNo === 0 ? 0 : seenRound;
+  const effectiveSweptRoundNo = latestRoundNo === 0 ? 0 : sweptRoundNo;
   const latestRedeal = Boolean(latestSummary?.redeal);
   const latestFinalTrick = latestSummary?.finalTrick ?? null;
   const hasFinalTrick = latestFinalTrick !== null;
@@ -610,7 +612,7 @@ export function BazarBlotTable({
   // Derived synchronously during render so TrickArea NEVER unmounts for 1 frame when Trick 8 finishes!
   const roundEndSweep = useMemo(
     () =>
-      latestRoundNo > sweptRoundNo && !latestRedeal && latestFinalTrick
+      latestRoundNo > effectiveSweptRoundNo && !latestRedeal && latestFinalTrick
         ? {
             roundNo: latestRoundNo,
             trick: latestFinalTrick,
@@ -618,18 +620,25 @@ export function BazarBlotTable({
             contract: latestContract,
           }
         : null,
-    [latestRoundNo, sweptRoundNo, latestRedeal, latestFinalTrick, latestContract],
+    [latestRoundNo, effectiveSweptRoundNo, latestRedeal, latestFinalTrick, latestContract],
   );
 
   useEffect(() => {
-    if (latestRoundNo <= sweptRoundNo) return;
+    if (latestRoundNo === 0 && (seenRound !== 0 || sweptRoundNo !== 0)) {
+      const id = setTimeout(() => {
+        setSeenRound(0);
+        setSweptRoundNo(0);
+      }, 0);
+      return () => clearTimeout(id);
+    }
+    if (latestRoundNo <= effectiveSweptRoundNo) return;
     if (latestRedeal || !hasFinalTrick) {
       const id = setTimeout(() => setSweptRoundNo(latestRoundNo), 0);
       return () => clearTimeout(id);
     }
     const timer = setTimeout(() => setSweptRoundNo(latestRoundNo), 1550);
     return () => clearTimeout(timer);
-  }, [latestRoundNo, latestRedeal, hasFinalTrick, sweptRoundNo]);
+  }, [latestRoundNo, latestRedeal, hasFinalTrick, seenRound, sweptRoundNo, effectiveSweptRoundNo]);
 
   const baseSeat = view.viewerSeat ?? 0;
   const seatPositions: [number, number, number, number] = [
@@ -660,7 +669,7 @@ export function BazarBlotTable({
     roundEndSweep === null &&
     view.status === 'playing' &&
     latestSummary !== null &&
-    latestSummary.roundNo > seenRound;
+    latestSummary.roundNo > effectiveSeenRound;
 
   const winningNames =
     view.result !== null

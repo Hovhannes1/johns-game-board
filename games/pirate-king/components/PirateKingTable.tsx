@@ -393,18 +393,27 @@ export function PirateKingTable({
 
   const latestSummary = view.history.at(-1) ?? null;
   const latestHandNo = latestSummary?.handNo ?? 0;
+  const effectiveSeenHandNo = latestHandNo === 0 ? 0 : seenHandNo;
+  const effectiveSweptHandNo = latestHandNo === 0 ? 0 : sweptHandNo;
 
   // Keep the final trick of a completed hand visible for 1.5s before opening HandSummaryDialog!
   const handEndSweep = useMemo(
-    () => (latestHandNo > sweptHandNo && latestSummary ? latestSummary : null),
-    [latestHandNo, sweptHandNo, latestSummary],
+    () => (latestHandNo > effectiveSweptHandNo && latestSummary ? latestSummary : null),
+    [latestHandNo, effectiveSweptHandNo, latestSummary],
   );
 
   useEffect(() => {
-    if (latestHandNo <= sweptHandNo) return;
+    if (latestHandNo === 0 && (seenHandNo !== 0 || sweptHandNo !== 0)) {
+      const id = setTimeout(() => {
+        setSeenHandNo(0);
+        setSweptHandNo(0);
+      }, 0);
+      return () => clearTimeout(id);
+    }
+    if (latestHandNo <= effectiveSweptHandNo) return;
     const timer = setTimeout(() => setSweptHandNo(latestHandNo), 1500);
     return () => clearTimeout(timer);
-  }, [latestHandNo, sweptHandNo]);
+  }, [latestHandNo, seenHandNo, sweptHandNo, effectiveSweptHandNo]);
 
   // Mid-hand completed trick hold (1.2s) when nobody has played onto the next trick yet
   const midTrickKey =
@@ -481,7 +490,7 @@ export function PirateKingTable({
     handEndSweep === null &&
     view.status === 'playing' &&
     latestSummary !== null &&
-    latestSummary.handNo > seenHandNo;
+    latestSummary.handNo > effectiveSeenHandNo;
 
   const isOnline = (id: string) => (presence ? presence.get(id) !== false : true);
   const turnActive = handEndSweep === null && view.status === 'playing';

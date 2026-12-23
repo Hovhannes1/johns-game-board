@@ -53,6 +53,7 @@ export function OnlineRoom({
     endReason,
     room,
     view,
+    gameSeq,
     chat,
     clockOffset,
     resumeHost,
@@ -253,6 +254,7 @@ export function OnlineRoom({
   return (
     <main>
       <Table
+        key={gameSeq}
         view={view}
         onIntent={intent}
         presence={presence}
