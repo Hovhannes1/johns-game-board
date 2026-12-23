@@ -14,6 +14,7 @@ import type {
 } from '@/games/splendor/engine';
 import { SEAT_COLORS } from '@/games/splendor/components/art/palette';
 import { FloatingChat } from '@/components/online/FloatingChat';
+import { FloatingRules } from '@/components/platform/GameRules';
 import { Button } from '@/platform/ui/Dialog';
 import { addGem, removeGem, selectionToIntent } from '@/games/splendor/lib/selection';
 import type { GemSelection } from '@/games/splendor/lib/selection';
@@ -28,7 +29,6 @@ import {
   EndGameDialog,
   PreferencesDialog,
   ReturnTokensDialog,
-  RulesDialog,
 } from './dialogs';
 import { Market, NobleRow } from './Market';
 import { PlayerArea } from './PlayerArea';
@@ -93,7 +93,6 @@ export function GameTable({
     source: 'market' | 'reserved';
   }> | null>(null);
   const [deckChoice, setDeckChoice] = useState<Versioned<Level> | null>(null);
-  const [rulesOpen, setRulesOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
   const [resultsHidden, setResultsHidden] = useState(false);
   const [prefsOpen, setPrefsOpen] = useState(false);
@@ -187,9 +186,6 @@ export function GameTable({
                   {strings.table.showResults}
                 </Button>
               )}
-              <Button variant="ghost" onClick={() => setRulesOpen(true)}>
-                {strings.table.rules}
-              </Button>
               <Button variant="ghost" onClick={() => setPrefsOpen(true)}>
                 {strings.table.settings}
               </Button>
@@ -316,6 +312,7 @@ export function GameTable({
             </div>
           </div>
 
+          <FloatingRules gameId="splendor" />
           <FloatingChat
             side={side}
             openLabel={strings.table.chatOpen}
@@ -354,7 +351,6 @@ export function GameTable({
               note={endNote}
             />
           )}
-          <RulesDialog open={rulesOpen} onClose={() => setRulesOpen(false)} />
           <PreferencesDialog open={prefsOpen} onClose={() => setPrefsOpen(false)} />
           {onExit && (
             <ConfirmDialog

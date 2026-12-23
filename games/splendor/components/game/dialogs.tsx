@@ -363,31 +363,6 @@ export function EndGameDialog({
 
 // ---------------------------------------------------------------------------
 
-export function RulesDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  return (
-    <Dialog
-      open={open}
-      title={strings.rules.title}
-      onClose={onClose}
-      className="w-[min(42rem,94vw)]"
-    >
-      <div className="flex flex-col gap-4 text-sm leading-relaxed">
-        {strings.rules.sections.map((s) => (
-          <section key={s.heading}>
-            <h3 className="mb-1 font-display text-lg text-parchment">{s.heading}</h3>
-            <p className="text-parchment/85">{s.body}</p>
-          </section>
-        ))}
-      </div>
-      <div className="mt-5">
-        <Button variant="secondary" onClick={onClose}>
-          {strings.rules.close}
-        </Button>
-      </div>
-    </Dialog>
-  );
-}
-
 /** A small sample of each art style, independent of the current setting. */
 function ArtPreview({ style }: { style: ArtStyle }) {
   if (style === 'images') {

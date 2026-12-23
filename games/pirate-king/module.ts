@@ -8,6 +8,7 @@ import {
   replayGame,
 } from '@/games/pirate-king/engine';
 import type { ActionIntent, GameAction, GameState, GameView } from '@/games/pirate-king/engine';
+import { rules } from '@/games/pirate-king/lib/rules';
 import { strings } from '@/games/pirate-king/lib/strings';
 import { intentSchema } from '@/games/pirate-king/protocol';
 import type { GameModule } from '@/platform/games/types';
@@ -18,6 +19,7 @@ export const pirateKingModule: GameModule<GameState, ActionIntent, GameAction, G
   tagline: strings.tagline,
   minPlayers: MIN_PLAYERS,
   maxPlayers: MAX_PLAYERS,
+  rules,
   intentSchema,
 
   create(config, seed) {

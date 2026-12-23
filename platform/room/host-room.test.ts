@@ -203,6 +203,7 @@ describe('HostRoomManager', () => {
       tagline: 'Stub',
       minPlayers: 2,
       maxPlayers: 2,
+      rules: [],
       intentSchema: z.strictObject({ type: z.literal('STEP') }),
       options: {
         schema: z.strictObject({ target: z.union([z.literal(101), z.literal(201)]) }),

@@ -15,6 +15,7 @@ import type {
   GameView,
   TargetScore,
 } from '@/games/bazar-blot/engine';
+import { rules } from '@/games/bazar-blot/lib/rules';
 import { strings } from '@/games/bazar-blot/lib/strings';
 import { intentSchema } from '@/games/bazar-blot/protocol';
 import type { GameModule } from '@/platform/games/types';
@@ -30,6 +31,7 @@ export const bazarBlotModule: GameModule<GameState, ActionIntent, GameAction, Ga
   tagline: strings.tagline,
   minPlayers: 4,
   maxPlayers: 4,
+  rules,
   intentSchema,
   options: {
     schema: optionsSchema,

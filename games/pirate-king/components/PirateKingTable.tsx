@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FloatingChat } from '@/components/online/FloatingChat';
+import { FloatingRules } from '@/components/platform/GameRules';
 import { CARD_IDS } from '@/games/pirate-king/engine';
 import type {
   ActionIntent,
@@ -807,6 +808,7 @@ export function PirateKingTable({
         </section>
       )}
 
+      <FloatingRules gameId="pirate-king" />
       <FloatingChat side={side} openLabel="Open chat" closeLabel="Close chat" />
 
       <HandSummaryDialog

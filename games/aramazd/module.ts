@@ -16,6 +16,7 @@ import type {
   GameState,
   GameView,
 } from '@/games/aramazd/engine';
+import { rules } from '@/games/aramazd/lib/rules';
 import { strings } from '@/games/aramazd/lib/strings';
 import { intentSchema } from '@/games/aramazd/protocol';
 import type { GameModule } from '@/platform/games/types';
@@ -30,6 +31,7 @@ export const aramazdModule: GameModule<GameState, ActionIntent, GameAction, Game
   tagline: strings.tagline,
   minPlayers: MIN_PLAYERS,
   maxPlayers: MAX_PLAYERS,
+  rules,
   intentSchema,
   options: {
     schema: optionsSchema,

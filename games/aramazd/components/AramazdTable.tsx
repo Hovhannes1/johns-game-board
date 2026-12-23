@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { FloatingChat } from '@/components/online/FloatingChat';
+import { FloatingRules } from '@/components/platform/GameRules';
 import {
   COLORS,
   colorOf,
@@ -668,6 +669,7 @@ export function AramazdTable({
         </section>
       )}
 
+      <FloatingRules gameId="aramazd" />
       <FloatingChat side={side} openLabel="Open chat" closeLabel="Close chat" />
 
       <HandSummaryDialog

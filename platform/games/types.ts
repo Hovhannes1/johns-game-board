@@ -9,6 +9,13 @@ export interface GameOptionField {
   choices?: readonly { value: GameOptionValue; label: string }[];
 }
 
+/** One section of a game's rules; shown on `/<id>/rules/`, in the lobby, and in-game. */
+export interface GameRulesSection {
+  heading: string;
+  body?: string;
+  items?: readonly string[];
+}
+
 export interface GameSeat {
   id: string;
   name: string;
@@ -52,6 +59,8 @@ export interface GameModule<
   readonly tagline: string;
   readonly minPlayers: number;
   readonly maxPlayers: number;
+  /** Single source of truth for the rules text (see `games/<id>/lib/rules.ts`). */
+  readonly rules: readonly GameRulesSection[];
   readonly intentSchema: ZodType<Intent>;
   readonly options?: {
     schema: ZodType<Record<string, GameOptionValue>>;

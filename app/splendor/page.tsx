@@ -41,6 +41,9 @@ export default function SplendorHomePage() {
           <span className="block text-sm opacity-80">{strings.home.hotseatHint}</span>
         </Link>
         <div className="flex items-center justify-center gap-6 pt-1 text-sm text-parchment/70">
+          <Link href="/splendor/rules/" className="underline-offset-4 hover:underline">
+            Rules
+          </Link>
           <Link href="/splendor/history/" className="underline-offset-4 hover:underline">
             {online.home.history}
           </Link>

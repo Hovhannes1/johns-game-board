@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { GameRulesDialog } from '@/components/platform/GameRules';
 import { SEAT_COLOR_HEX } from '@/games/splendor/components/art/palette';
 import { ConfirmDialog } from '@/games/splendor/components/game/dialogs';
 import { getGameModule } from '@/platform/games/registry';
@@ -75,6 +76,7 @@ export function Lobby({
   const [draft, setDraft] = useState<{ base: RoomSettings; value: RoomSettings } | null>(null);
   const [copied, setCopied] = useState(false);
   const [confirmClose, setConfirmClose] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
 
   const me = room.members.find((m) => m.id === room.me.memberId)!;
   const players = room.members.filter((m) => m.role === 'player');
@@ -122,6 +124,9 @@ export function Lobby({
           <span>
             {t.code}: <strong className="font-mono tracking-widest">{room.code}</strong>
           </span>
+          <Button variant="secondary" onClick={() => setRulesOpen(true)}>
+            Rules
+          </Button>
           <Button variant="secondary" onClick={() => void copy()}>
             {copied ? t.copied : `${t.copy} ${t.invite.toLowerCase()}`}
           </Button>
@@ -276,6 +281,7 @@ export function Lobby({
         }}
         onCancel={() => setConfirmClose(false)}
       />
+      <GameRulesDialog gameId={gameId} open={rulesOpen} onClose={() => setRulesOpen(false)} />
     </main>
   );
 }

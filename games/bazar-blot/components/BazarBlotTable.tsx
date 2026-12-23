@@ -18,6 +18,7 @@ import type {
 import { strings } from '@/games/bazar-blot/lib/strings';
 import type { OnlineTableProps } from '@/platform/games/table';
 import { FloatingChat } from '@/components/online/FloatingChat';
+import { FloatingRules } from '@/components/platform/GameRules';
 import { Button, Dialog } from '@/platform/ui/Dialog';
 import { BiddingPanel } from './BiddingPanel';
 import { CardBackFan, PlayingCard } from './PlayingCard';
@@ -953,7 +954,8 @@ export function BazarBlotTable({
         </section>
       )}
 
-      {/* Floating Collapsible Chat */}
+      {/* Floating Rules & Collapsible Chat */}
+      <FloatingRules gameId="bazar-blot" />
       <FloatingChat
         side={side}
         openLabel={strings.table.chatOpen}

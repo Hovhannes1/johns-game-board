@@ -7,6 +7,7 @@ import {
   replayGame,
 } from '@/games/splendor/engine';
 import type { ActionIntent, GameAction, GameState, GameView } from '@/games/splendor/engine';
+import { rules } from '@/games/splendor/lib/rules';
 import { strings } from '@/games/splendor/lib/strings';
 import { intentSchema } from '@/games/splendor/protocol';
 import type { GameModule } from '@/platform/games/types';
@@ -17,6 +18,7 @@ export const splendorModule: GameModule<GameState, ActionIntent, GameAction, Gam
   tagline: strings.tagline,
   minPlayers: 2,
   maxPlayers: 7,
+  rules,
   intentSchema,
 
   create(config, seed) {
